@@ -43,6 +43,8 @@ import { ActionRowScript } from "./ActionRowScript";
 import { ActionRowTimeout } from "./ActionRowTimeout";
 import { ActionRowMode } from "./ActionRowMode";
 import PropTypes from "prop-types";
+import { t } from "../../i18n";
+import { showConfirm } from "../../i18n/errorui";
 
 export class PolicyEditor extends Component {
   constructor() {
@@ -248,20 +250,27 @@ export class PolicyEditor extends Component {
     }
   }
 
-  deletePolicy() {
-    if (window.confirm("Are you sure you want to delete this policy?")) {
-      this.setState({ saving: true });
-
-      axios
-        .delete(this.policyURL(this.props))
-        .then((_result) => {
-          this.props.close();
-        })
-        .catch((error) => {
-          this.setState({ saving: false });
-          errorAlert(error, "Error deleting policy");
-        });
+  async deletePolicy() {
+    const yes = await showConfirm(t("Are you sure you want to delete this policy?"), {
+      title: "Delete policy",
+      danger: true,
+      confirmText: t("Delete"),
+    });
+    if (!yes) {
+      return;
     }
+
+    this.setState({ saving: true });
+
+    axios
+      .delete(this.policyURL(this.props))
+      .then((_result) => {
+        this.props.close();
+      })
+      .catch((error) => {
+        this.setState({ saving: false });
+        errorAlert(error, "Error deleting policy");
+      });
   }
 
   policyURL(props) {
@@ -389,12 +398,12 @@ export class PolicyEditor extends Component {
                     name="Ignore Files"
                     help={
                       <>
-                        {" "}
-                        List of file and directory names to ignore. <br /> (See{" "}
+                        {t("List of file and directory names to ignore.")}
+                        <br />（{t("See")}{" "}
                         <a target="_blank" rel="noreferrer" href="https://kopia.io/docs/advanced/kopiaignore/">
-                          documentation on ignoring files
+                          {t("documentation on ignoring files")}
                         </a>
-                        ).
+                        ）。
                       </>
                     }
                   />
@@ -622,12 +631,13 @@ export class PolicyEditor extends Component {
                     name="Cron Expressions"
                     help={
                       <>
-                        Snapshot schedules using UNIX crontab syntax (one per line):
-                        <br /> See{" "}
+                        {t("Snapshot schedules using UNIX crontab syntax (one per line):")}
+                        <br />
+                        {t("See")}{" "}
                         <a target="_blank" rel="noreferrer" href="https://github.com/hashicorp/cronexpr#implementation">
-                          supported format details
+                          {t("supported format reference")}
                         </a>
-                        .
+                        。
                       </>
                     }
                   />

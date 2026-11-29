@@ -13,6 +13,8 @@ import { CLIEquivalent } from "../components/CLIEquivalent";
 import { errorAlert, redirect } from "../utils/uiutil";
 import { GoBackButton } from "../components/GoBackButton";
 import PropTypes from "prop-types";
+import { t } from "../i18n";
+import { showError } from "../i18n/errorui";
 
 class SnapshotCreateInternal extends Component {
   constructor() {
@@ -130,7 +132,7 @@ class SnapshotCreateInternal extends Component {
     e.preventDefault();
 
     if (!this.state.resolvedSource.path) {
-      alert("Must specify directory to snapshot.");
+      showError(t("Must specify directory to snapshot."));
       return;
     }
 
@@ -169,13 +171,13 @@ class SnapshotCreateInternal extends Component {
           <GoBackButton />
         </Form.Group>
         <br />
-        <h4>New Snapshot</h4>
+        <h4>{t("New Snapshot")}</h4>
         <br />
         <Row>
           <Col>
             {RequiredDirectory(this, null, "path", {
               autoFocus: true,
-              placeholder: "enter path to snapshot",
+              placeholder: t("enter path to snapshot"),
             })}
           </Col>
           <Col xs="auto">
@@ -183,21 +185,21 @@ class SnapshotCreateInternal extends Component {
               data-testid="estimate-now"
               size="sm"
               disabled={!this.state.resolvedSource?.path}
-              title="Estimate"
+              title={t("Estimate")}
               variant="secondary"
               onClick={this.estimate}
             >
-              Estimate
+              {t("Estimate")}
             </Button>
             <Button
               data-testid="snapshot-now"
               size="sm"
               disabled={!this.state.resolvedSource?.path}
-              title="Snapshot Now"
+              title={t("Snapshot Now")}
               variant="primary"
               onClick={this.snapshotNow}
             >
-              Snapshot Now
+              {t("Snapshot Now")}
             </Button>
           </Col>
         </Row>

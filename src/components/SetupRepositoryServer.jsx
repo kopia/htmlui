@@ -4,6 +4,7 @@ import { handleChange, validateRequiredFields } from "../forms";
 import { OptionalField } from "../forms/OptionalField";
 import { RequiredField } from "../forms/RequiredField";
 import PropTypes from "prop-types";
+import { t } from "../i18n";
 export class SetupRepositoryServer extends Component {
   constructor(props) {
     super();
@@ -22,14 +23,14 @@ export class SetupRepositoryServer extends Component {
     return (
       <>
         <Row>
-          {RequiredField(this, "Server address", "url", {
+          {RequiredField(this, t("Server address"), "url", {
             autoFocus: true,
-            placeholder: "enter server URL (https://<host>:port)",
+            placeholder: t("enter server URL (https://<host>:port)"),
           })}
         </Row>
         <Row>
-          {OptionalField(this, "Trusted server certificate fingerprint (SHA256)", "serverCertFingerprint", {
-            placeholder: "enter trusted server certificate fingerprint printed at server startup",
+          {OptionalField(this, t("Trusted server certificate fingerprint (SHA256)"), "serverCertFingerprint", {
+            placeholder: t("enter trusted server certificate fingerprint printed at server startup"),
           })}
         </Row>
       </>

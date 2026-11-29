@@ -11,6 +11,7 @@ import {
 } from "@tanstack/react-table";
 import { PAGE_SIZES, UIPreferencesContext } from "../contexts/UIPreferencesContext";
 import PropTypes from "prop-types";
+import { t } from "../i18n";
 
 function paginationItems(count, active, gotoPage) {
   let items = [];
@@ -101,7 +102,7 @@ export default function KopiaTable({ columns, data }) {
       </>
       <>
         <Dropdown style={{ marginBottom: "1em" }}>
-          <Dropdown.Toggle size="sm">Page Size: {pageSize}</Dropdown.Toggle>
+          <Dropdown.Toggle size="sm">{t("Page Size: {count}", { count: pageSize })}</Dropdown.Toggle>
           <Dropdown.Menu>
             {PAGE_SIZES.map((pageSize) => (
               <Dropdown.Item
@@ -112,7 +113,7 @@ export default function KopiaTable({ columns, data }) {
                   setPageSize(pageSize);
                 }}
               >
-                Page Size {pageSize}
+                {t("Page Size {count}", { count: pageSize })}
               </Dropdown.Item>
             ))}
           </Dropdown.Menu>
@@ -136,10 +137,10 @@ export default function KopiaTable({ columns, data }) {
                       title={
                         header.column.getCanSort()
                           ? header.column.getNextSortingOrder() === "asc"
-                            ? "Sort ascending"
+                            ? t("Sort ascending")
                             : header.column.getNextSortingOrder() === "desc"
-                              ? "Sort descending"
-                              : "Clear sort"
+                              ? t("Sort descending")
+                              : t("Clear sort")
                           : undefined
                       }
                     >

@@ -4,6 +4,7 @@ import { handleChange, validateRequiredFields } from "../forms";
 import { OptionalField } from "../forms/OptionalField";
 import { RequiredField } from "../forms/RequiredField";
 import PropTypes from "prop-types";
+import { t } from "../i18n";
 export class SetupRepositoryAzure extends Component {
   constructor(props) {
     super();
@@ -22,29 +23,29 @@ export class SetupRepositoryAzure extends Component {
     return (
       <>
         <Row>
-          {RequiredField(this, "Container", "container", {
+          {RequiredField(this, t("Container"), "container", {
             autoFocus: true,
-            placeholder: "enter container name",
+            placeholder: t("enter container name"),
           })}
-          {OptionalField(this, "Object Name Prefix", "prefix", {
-            placeholder: "enter object name prefix or leave empty",
+          {OptionalField(this, t("Object Name Prefix"), "prefix", {
+            placeholder: t("enter object name prefix or leave empty"),
           })}
         </Row>
         <Row>
-          {RequiredField(this, "Storage Account", "storageAccount", {
-            placeholder: "enter storage account name",
+          {RequiredField(this, t("Storage Account"), "storageAccount", {
+            placeholder: t("enter storage account name"),
           })}
-          {OptionalField(this, "Access Key", "storageKey", {
-            placeholder: "enter secret access key",
+          {OptionalField(this, t("Access Key"), "storageKey", {
+            placeholder: t("enter secret access key"),
             type: "password",
           })}
         </Row>
         <Row>
-          {OptionalField(this, "Azure Storage Domain", "storageDomain", {
-            placeholder: "enter storage domain or leave empty for default 'blob.core.windows.net'",
+          {OptionalField(this, t("Azure Storage Domain"), "storageDomain", {
+            placeholder: t("enter storage domain or leave empty for default 'blob.core.windows.net'"),
           })}
-          {OptionalField(this, "SAS Token", "sasToken", {
-            placeholder: "enter secret SAS Token",
+          {OptionalField(this, t("SAS Token"), "sasToken", {
+            placeholder: t("enter secret SAS Token"),
             type: "password",
           })}
         </Row>

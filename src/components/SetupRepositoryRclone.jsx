@@ -4,6 +4,7 @@ import { handleChange, validateRequiredFields } from "../forms";
 import { OptionalField } from "../forms/OptionalField";
 import { RequiredField } from "../forms/RequiredField";
 import PropTypes from "prop-types";
+import { t } from "../i18n";
 
 export class SetupRepositoryRclone extends Component {
   constructor(props) {
@@ -23,14 +24,14 @@ export class SetupRepositoryRclone extends Component {
     return (
       <>
         <Row>
-          {RequiredField(this, "Rclone Remote Path", "remotePath", {
+          {RequiredField(this, t("Rclone Remote Path"), "remotePath", {
             autoFocus: true,
-            placeholder: "enter <name-of-rclone-remote>:<path>",
+            placeholder: t("enter <name-of-rclone-remote>:<path>"),
           })}
         </Row>
         <Row>
-          {OptionalField(this, "Rclone Executable Path", "rcloneExe", {
-            placeholder: "enter path to rclone executable",
+          {OptionalField(this, t("Rclone Executable Path"), "rcloneExe", {
+            placeholder: t("enter path to rclone executable"),
           })}
         </Row>
       </>

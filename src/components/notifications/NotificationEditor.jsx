@@ -13,6 +13,9 @@ import Row from "react-bootstrap/Row";
 import Table from "react-bootstrap/Table";
 import { handleChange, stateProperty, valueToNumber } from "../../forms";
 import { RequiredField } from "../../forms/RequiredField";
+import { t } from "../../i18n";
+import { showConfirm, showError, showNotice } from "../../i18n/errorui";
+import { errorAlert } from "../../utils/uiutil";
 
 const notificationMethods = {
   email: { displayName: "E-mail", editor: EmailNotificationMethod },
@@ -68,7 +71,7 @@ export class NotificationEditor extends Component {
     }
 
     if (!ed.validate()) {
-      alert("Invalid configuration, please correct the form fields");
+      showError(t("Invalid configuration, please correct the form fields"));
       return null;
     }
 
@@ -91,9 +94,7 @@ export class NotificationEditor extends Component {
           this.fetchNotificationProfiles();
         })
         .catch((error) => {
-          if (error.response.data.error) {
-            alert("Error adding notification profile: " + error.response.data.error);
-          }
+          errorAlert(error, "Error adding notification profile");
         });
     }
   }
@@ -111,9 +112,7 @@ export class NotificationEditor extends Component {
         this.fetchNotificationProfiles();
       })
       .catch((error) => {
-        if (error.response.data.error) {
-          alert("Error adding notification profile: " + error.response.data.error);
-        }
+        errorAlert(error, "Error adding notification profile");
       });
   }
 
@@ -128,17 +127,23 @@ export class NotificationEditor extends Component {
     axios
       .post("/api/v1/testNotificationProfile", cfg)
       .then((_result) => {
-        alert("Notification sent, please make sure you have received it.");
+        showNotice(t("Notification sent, please make sure you have received it."));
       })
       .catch((error) => {
-        if (error.response.data.error) {
-          alert("Error sending notification: " + error.response.data.error);
-        }
+        errorAlert(error, "Error sending notification");
       });
   }
 
-  deleteProfile(profileName) {
-    if (!window.confirm("Are you sure you want to delete the profile: " + profileName + "?")) {
+  async deleteProfile(profileName) {
+    const yes = await showConfirm(
+      t("Are you sure you want to delete the profile: {profile}?", { profile: profileName }),
+      {
+        title: "Delete profile",
+        danger: true,
+        confirmText: t("Delete"),
+      },
+    );
+    if (!yes) {
       return;
     }
 
@@ -148,9 +153,7 @@ export class NotificationEditor extends Component {
         this.fetchNotificationProfiles();
       })
       .catch((error) => {
-        if (error.response.data.error) {
-          alert("Error deleting: " + error.response.data.error);
-        }
+        errorAlert(error, "Error deleting");
       });
   }
 
@@ -191,7 +194,7 @@ export class NotificationEditor extends Component {
     return (
       <>
         <Row>
-          <h4>{this.state.isNewProfile ? "New Notification Profile" : "Edit Notification Profile"}</h4>
+          <h4>{this.state.isNewProfile ? t("New Notification Profile") : t("Edit Notification Profile")}</h4>
         </Row>
         <Row>
           {RequiredField(
@@ -205,7 +208,7 @@ export class NotificationEditor extends Component {
             "Unique name for this notification profile",
           )}
           <Form.Group as={Col}>
-            <Form.Label className="required">Minimum Severity</Form.Label>
+            <Form.Label className="required">{t("Minimum Severity")}</Form.Label>
             <Form.Control
               as="select"
               size="sm"
@@ -219,7 +222,9 @@ export class NotificationEditor extends Component {
                 </option>
               ))}
             </Form.Control>
-            <Form.Text className="text-muted">Minimum severity required to use this notification profile</Form.Text>
+            <Form.Text className="text-muted">
+              {t("Minimum severity required to use this notification profile")}
+            </Form.Text>
           </Form.Group>
         </Row>
         <Row>
@@ -230,18 +235,18 @@ export class NotificationEditor extends Component {
             <hr />
             {this.state.isNewProfile ? (
               <Button size="sm" onClick={() => this.saveNewProfile()}>
-                Create Profile
+                {t("Create Profile")}
               </Button>
             ) : (
               <Button size="sm" onClick={() => this.updateProfile()}>
-                Update Profile
+                {t("Update Profile")}
               </Button>
             )}
             <Button size="sm" variant="secondary" onClick={() => this.sendTestNotification(null)}>
-              Send Test Notification
+              {t("Send Test Notification")}
             </Button>
             <Button size="sm" variant="danger" onClick={() => this.setEditedProfile(null, false)}>
-              Cancel
+              {t("Cancel")}
             </Button>
           </Col>
         </Row>
@@ -257,30 +262,30 @@ export class NotificationEditor extends Component {
             <Table striped bordered hover>
               <thead>
                 <tr>
-                  <th>Profile</th>
-                  <th>Method</th>
-                  <th>Minimum Severity</th>
-                  <th>Actions</th>
+                  <th>{t("Profile")}</th>
+                  <th>{t("Method")}</th>
+                  <th>{t("Minimum Severity")}</th>
+                  <th>{t("Actions")}</th>
                 </tr>
               </thead>
               <tbody>
                 {this.state.notificationProfiles.map((p) => (
                   <tr key={p.profile}>
                     <td>{p.profile}</td>
-                    <td>{notificationMethods[p.method.type].displayName}</td>
-                    <td>{severityName(p.minSeverity)}</td>
+                    <td>{t(notificationMethods[p.method.type].displayName)}</td>
+                    <td>{t(severityName(p.minSeverity))}</td>
                     <td>
                       <Button size="sm" variant="success" onClick={() => this.setEditedProfile(p, false)}>
-                        Edit
+                        {t("Edit")}
                       </Button>
                       <Button size="sm" onClick={() => this.duplicateProfile(p)}>
-                        Duplicate
+                        {t("Duplicate")}
                       </Button>
                       <Button size="sm" variant="secondary" onClick={() => this.sendTestNotification(p)}>
-                        Send Test Notification
+                        {t("Send Test Notification")}
                       </Button>
                       <Button size="sm" onClick={() => this.deleteProfile(p.profile)} variant="danger">
-                        Delete
+                        {t("Delete")}
                       </Button>
                     </td>
                   </tr>
@@ -292,19 +297,19 @@ export class NotificationEditor extends Component {
           <Row>
             <p>
               <Badge bg="warning" text="dark">
-                Important
+                {t("Important")}
               </Badge>
-              &nbsp;You don&apos;t have any notification profiles defined.
+              &nbsp;{t("You don't have any notification profiles defined.")}
               <br />
               <br />
-              Click the button below to add a new profile to receive notifications from Kopia.
+              {t("Click the button below to add a new profile to receive notifications from Kopia.")}
             </p>
           </Row>
         )}
         <Row>
           <Dropdown>
             <Dropdown.Toggle size="sm" variant="primary" id="newProfileButton">
-              Create New Profile
+              {t("Create New Profile")}
             </Dropdown.Toggle>
             <Dropdown.Menu>
               {Object.keys(notificationMethods).map((k) => (
@@ -322,7 +327,7 @@ export class NotificationEditor extends Component {
                     )
                   }
                 >
-                  {notificationMethods[k].displayName}
+                  {t(notificationMethods[k].displayName)}
                 </Dropdown.Item>
               ))}
             </Dropdown.Menu>
