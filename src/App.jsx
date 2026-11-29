@@ -18,6 +18,8 @@ import { SnapshotHistory } from "./pages/SnapshotHistory";
 import { SnapshotRestore } from "./pages/SnapshotRestore";
 import { AppContext } from "./contexts/AppContext";
 import { UIPreferenceProvider } from "./contexts/UIPreferencesContext";
+import { LanguageSwitcher } from "./components/LanguageSwitcher";
+import { t } from "./i18n";
 
 export default class App extends Component {
   constructor() {
@@ -121,51 +123,54 @@ export default class App extends Component {
               <Navbar.Toggle aria-controls="basic-navbar-nav" />
               <Navbar.Collapse id="basic-navbar-nav">
                 <Nav className="me-auto">
-                  <span className="d-inline-block" data-toggle="tooltip" title="Repository is not connected">
+                  <span className="d-inline-block" data-toggle="tooltip" title={t("Repository is not connected")}>
                     <NavLink
                       data-testid="tab-snapshots"
                       title=""
-                      data-title="Snapshots"
+                      data-title={t("Snapshots")}
                       className={isRepositoryConnected ? "nav-link" : "nav-link disabled"}
                       to="/snapshots"
                     >
-                      Snapshots
+                      {t("Snapshots")}
                     </NavLink>
                   </span>
-                  <span className="d-inline-block" data-toggle="tooltip" title="Repository is not connected">
+                  <span className="d-inline-block" data-toggle="tooltip" title={t("Repository is not connected")}>
                     <NavLink
                       data-testid="tab-policies"
                       title=""
-                      data-title="Policies"
+                      data-title={t("Policies")}
                       className={isRepositoryConnected ? "nav-link" : "nav-link disabled"}
                       to="/policies"
                     >
-                      Policies
+                      {t("Policies")}
                     </NavLink>
                   </span>
-                  <span className="d-inline-block" data-toggle="tooltip" title="Repository is not connected">
+                  <span className="d-inline-block" data-toggle="tooltip" title={t("Repository is not connected")}>
                     <NavLink
                       data-testid="tab-tasks"
                       title=""
-                      data-title="Tasks"
+                      data-title={t("Tasks")}
                       className={isRepositoryConnected ? "nav-link" : "nav-link disabled"}
                       to="/tasks"
                     >
-                      Tasks
+                      {t("Tasks")}
                       <>{runningTaskCount > 0 && <>({runningTaskCount})</>}</>
                     </NavLink>
                   </span>
-                  <NavLink data-testid="tab-repo" data-title="Repository" className="nav-link" to="/repo">
-                    Repository
+                  <NavLink data-testid="tab-repo" data-title={t("Repository")} className="nav-link" to="/repo">
+                    {t("Repository")}
                   </NavLink>
                   <NavLink
                     data-testid="tab-preferences"
-                    data-title="Preferences"
+                    data-title={t("Preferences")}
                     className="nav-link"
                     to="/preferences"
                   >
-                    Preferences
+                    {t("Preferences")}
                   </NavLink>
+                </Nav>
+                <Nav className="ms-auto align-items-center">
+                  <LanguageSwitcher variant="navbar" />
                 </Nav>
               </Navbar.Collapse>
             </Navbar>
