@@ -23,6 +23,9 @@ import { SetupRepositorySFTP } from "./SetupRepositorySFTP";
 import { SetupRepositoryToken } from "./SetupRepositoryToken";
 import { SetupRepositoryWebDAV } from "./SetupRepositoryWebDAV";
 import { toAlgorithmOption } from "../utils/uiutil";
+import { t } from "../i18n";
+import { showError } from "../i18n/errorui";
+import { ErrorBox } from "./ErrorBox";
 
 const supportedProviders = [
   {
@@ -142,7 +145,7 @@ export class SetupRepository extends Component {
       }
 
       if (valid && this.state.password !== this.state.confirmPassword) {
-        alert("Passwords don't match");
+        showError(t("Passwords don't match"));
         return false;
       }
     }
@@ -187,7 +190,7 @@ export class SetupRepository extends Component {
       .catch((error) => {
         if (error.response.data) {
           this.setState({
-            connectError: error.response.data.code + ": " + error.response.data.error,
+            connectError: error,
           });
         }
       });
@@ -265,8 +268,8 @@ export class SetupRepository extends Component {
   renderProviderSelection() {
     return (
       <>
-        <h3>Select Storage Type</h3>
-        <p>To connect to a repository or create one, select the preferred storage type:</p>
+        <h3>{t("Select Storage Type")}</h3>
+        <p>{t("To connect to a repository or create one, select the preferred storage type:")}</p>
         <Row>
           {supportedProviders.map((x) => (
             <Button
@@ -276,7 +279,7 @@ export class SetupRepository extends Component {
               variant={x.provider.startsWith("_") ? "secondary" : "primary"}
               className="providerIcon"
             >
-              {x.description}
+              {t(x.description)}
             </Button>
           ))}
         </Row>
@@ -340,7 +343,7 @@ export class SetupRepository extends Component {
           }
         } else {
           this.setState({
-            connectError: error.message,
+            connectError: error,
           });
         }
       });
@@ -356,9 +359,9 @@ export class SetupRepository extends Component {
 
     return (
       <Form onSubmit={this.verifyStorage}>
-        {!this.state.provider.startsWith("_") && <h3>Storage Configuration</h3>}
-        {this.state.provider === "_token" && <h3>Enter Repository Token</h3>}
-        {this.state.provider === "_server" && <h3>Kopia Server Parameters</h3>}
+        {!this.state.provider.startsWith("_") && <h3>{t("Storage Configuration")}</h3>}
+        {this.state.provider === "_token" && <h3>{t("Enter Repository Token")}</h3>}
+        {this.state.provider === "_server" && <h3>{t("Kopia Server Parameters")}</h3>}
         <SelectedProvider ref={this.optionsEditor} initial={this.state.providerSettings} />
         {this.connectionErrorInfo()}
         <hr />
@@ -373,11 +376,11 @@ export class SetupRepository extends Component {
             })
           }
         >
-          Back
+          {t("Back")}
         </Button>
         &nbsp;
         <Button variant="primary" type="submit" data-testid="submit-button">
-          Next
+          {t("Next")}
         </Button>
         {this.loadingSpinner()}
       </Form>
@@ -387,7 +390,7 @@ export class SetupRepository extends Component {
   toggleAdvancedButton() {
     // Determine button icon and text based upon component state.
     const icon = this.state.showAdvanced ? faAngleDoubleUp : faAngleDoubleDown;
-    const text = this.state.showAdvanced ? "Hide Advanced Options" : "Show Advanced Options";
+    const text = this.state.showAdvanced ? t("Hide Advanced Options") : t("Show Advanced Options");
 
     return (
       <Button
@@ -407,8 +410,8 @@ export class SetupRepository extends Component {
   renderConfirmCreate() {
     return (
       <Form onSubmit={this.createRepository}>
-        <h3>Create New Repository</h3>
-        <p>Enter a strong password to create Kopia repository in the provided storage.</p>
+        <h3>{t("Create New Repository")}</h3>
+        <p>{t("Enter a strong password to create Kopia repository in the provided storage.")}</p>
         <Row>
           {RequiredField(
             this,
@@ -417,13 +420,13 @@ export class SetupRepository extends Component {
             {
               autoFocus: true,
               type: "password",
-              placeholder: "enter repository password",
+              placeholder: t("enter repository password"),
             },
             "Used to encrypt the repository's contents",
           )}
           {RequiredField(this, "Confirm Repository Password", "confirmPassword", {
             type: "password",
-            placeholder: "enter repository password again",
+            placeholder: t("enter repository password again"),
           })}
         </Row>
         <div style={{ marginTop: "1rem" }}>{this.toggleAdvancedButton()}</div>
@@ -431,7 +434,7 @@ export class SetupRepository extends Component {
           <div id="advanced-options-div" style={{ marginTop: "1rem" }}>
             <Row>
               <Form.Group as={Col}>
-                <Form.Label className="required">Encryption</Form.Label>
+                <Form.Label className="required">{t("Encryption")}</Form.Label>
                 <Form.Control
                   as="select"
                   name="encryption"
@@ -443,7 +446,7 @@ export class SetupRepository extends Component {
                 </Form.Control>
               </Form.Group>
               <Form.Group as={Col}>
-                <Form.Label className="required">Hash Algorithm</Form.Label>
+                <Form.Label className="required">{t("Hash Algorithm")}</Form.Label>
                 <Form.Control
                   as="select"
                   name="hash"
@@ -455,7 +458,7 @@ export class SetupRepository extends Component {
                 </Form.Control>
               </Form.Group>
               <Form.Group as={Col}>
-                <Form.Label className="required">Splitter</Form.Label>
+                <Form.Label className="required">{t("Splitter")}</Form.Label>
                 <Form.Control
                   as="select"
                   name="splitter"
@@ -469,7 +472,7 @@ export class SetupRepository extends Component {
             </Row>
             <Row>
               <Form.Group as={Col}>
-                <Form.Label className="required">Repository Format</Form.Label>
+                <Form.Label className="required">{t("Repository Format")}</Form.Label>
                 <Form.Control
                   as="select"
                   name="formatVersion"
@@ -477,12 +480,12 @@ export class SetupRepository extends Component {
                   data-testid="control-formatVersion"
                   value={this.state.formatVersion}
                 >
-                  <option value="2">Latest format</option>
-                  <option value="1">Legacy format compatible with v0.8</option>
+                  <option value="2">{t("Latest format")}</option>
+                  <option value="1">{t("Legacy format compatible with v0.8")}</option>
                 </Form.Control>
               </Form.Group>
               <Form.Group as={Col}>
-                <Form.Label className="required">Error Correction Overhead</Form.Label>
+                <Form.Label className="required">{t("Error Correction Overhead")}</Form.Label>
                 <Form.Control
                   as="select"
                   name="eccOverheadPercent"
@@ -490,7 +493,7 @@ export class SetupRepository extends Component {
                   data-testid="control-eccOverheadPercent"
                   value={this.state.eccOverheadPercent}
                 >
-                  <option value="0">Disabled</option>
+                  <option value="0">{t("Disabled")}</option>
                   <option value="1">1%</option>
                   <option value="2">2%</option>
                   <option value="5">5%</option>
@@ -498,7 +501,7 @@ export class SetupRepository extends Component {
                 </Form.Control>
               </Form.Group>
               <Form.Group as={Col} controlId="errorCorrectionAlgorithm">
-                <Form.Label className="required">Error Correction Algorithm</Form.Label>
+                <Form.Label className="required">{t("Error Correction Algorithm")}</Form.Label>
                 <Form.Control
                   as="select"
                   name="ecc"
@@ -520,17 +523,20 @@ export class SetupRepository extends Component {
             <Row>
               <Col></Col>
               <Col sm={8} className="text-muted">
-                [EXPERIMENTAL] Error correction can help protect from certain kinds of data corruption due to
-                spontaneous bit flips in the storage media.{" "}
+                {t(
+                  "[EXPERIMENTAL] Error correction can help protect from certain kinds of data corruption due to spontaneous bit flips in the storage media.",
+                )}{" "}
                 <a href="https://kopia.io/docs/advanced/ecc/" target="_blank" rel="noreferrer">
-                  Click here to learn more.
+                  {t("Click here to learn more.")}
                 </a>
               </Col>
             </Row>
             {this.overrideUsernameHostnameRow()}
             <Row style={{ marginTop: "1rem" }}>
               <Form.Group as={Col}>
-                <Form.Text>Additional parameters can be set when creating repository using command line.</Form.Text>
+                <Form.Text>
+                  {t("Additional parameters can be set when creating repository using command line.")}
+                </Form.Text>
               </Form.Group>
             </Row>
           </div>
@@ -542,11 +548,11 @@ export class SetupRepository extends Component {
           variant="warning"
           onClick={() => this.setState({ providerSettings: {}, storageVerified: false })}
         >
-          Back
+          {t("Back")}
         </Button>
         &nbsp;
         <Button variant="primary" type="submit" data-testid="submit-button">
-          Create Repository
+          {t("Create Repository")}
         </Button>
         {this.loadingSpinner()}
       </Form>
@@ -579,7 +585,7 @@ export class SetupRepository extends Component {
       this.state.connectError && (
         <Row>
           <Form.Group as={Col}>
-            <Form.Text className="error">Connect Error: {this.state.connectError}</Form.Text>
+            <ErrorBox error={this.state.connectError} title="Connection error" />
           </Form.Group>
         </Row>
       )
@@ -589,12 +595,12 @@ export class SetupRepository extends Component {
   renderConfirmConnect() {
     return (
       <Form onSubmit={this.connectToRepository}>
-        <h3>Connect To Repository</h3>
+        <h3>{t("Connect To Repository")}</h3>
         <Row>
           <Form.Group as={Col}>
-            <Form.Label className="required">Connect As</Form.Label>
+            <Form.Label className="required">{t("Connect As")}</Form.Label>
             <Form.Control value={this.state.username + "@" + this.state.hostname} readOnly={true} size="sm" />
-            <Form.Text className="text-muted">To override, click &apos;Show Advanced Options&apos;</Form.Text>
+            <Form.Text className="text-muted">{t("To override, click 'Show Advanced Options'")}</Form.Text>
           </Form.Group>
         </Row>
         <Row>
@@ -607,7 +613,7 @@ export class SetupRepository extends Component {
               {
                 autoFocus: true,
                 type: "password",
-                placeholder: "enter repository password",
+                placeholder: t("enter repository password"),
               },
               "Used to encrypt the repository's contents",
             )}
@@ -615,7 +621,7 @@ export class SetupRepository extends Component {
             RequiredField(this, "Server Password", "password", {
               autoFocus: true,
               type: "password",
-              placeholder: "enter password to connect to server",
+              placeholder: t("enter password to connect to server"),
             })}
         </Row>
         <Row>
@@ -625,7 +631,7 @@ export class SetupRepository extends Component {
             "description",
             {
               autoFocus: this.state.provider === "_token",
-              placeholder: "enter repository description",
+              placeholder: t("enter repository description"),
             },
             "Helps to distinguish between multiple connected repositories",
           )}
@@ -651,11 +657,11 @@ export class SetupRepository extends Component {
           variant="warning"
           onClick={() => this.setState({ providerSettings: {}, storageVerified: false })}
         >
-          Back
+          {t("Back")}
         </Button>
         &nbsp;
         <Button variant="primary" type="submit" data-testid="submit-button">
-          Connect To Repository
+          {t("Connect To Repository")}
         </Button>
         {this.loadingSpinner()}
       </Form>

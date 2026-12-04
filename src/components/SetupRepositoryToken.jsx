@@ -3,6 +3,7 @@ import Row from "react-bootstrap/Row";
 import { handleChange, validateRequiredFields } from "../forms";
 import { RequiredField } from "../forms/RequiredField";
 import PropTypes from "prop-types";
+import { t } from "../i18n";
 
 export class SetupRepositoryToken extends Component {
   constructor(props) {
@@ -22,10 +23,10 @@ export class SetupRepositoryToken extends Component {
     return (
       <>
         <Row>
-          {RequiredField(this, "Token", "token", {
+          {RequiredField(this, t("Token"), "token", {
             autoFocus: true,
             type: "password",
-            placeholder: "paste connection token",
+            placeholder: t("paste connection token"),
           })}
         </Row>
       </>

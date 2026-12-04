@@ -15,6 +15,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck, faChevronCircleDown, faChevronCircleUp, faWindowClose } from "@fortawesome/free-solid-svg-icons";
 import { Logs } from "../components/Logs";
 import { AppContext } from "../contexts/AppContext";
+import { t } from "../i18n";
+import { ErrorBox } from "../components/ErrorBox";
 
 export class Repository extends Component {
   constructor() {
@@ -127,7 +129,7 @@ export class Repository extends Component {
   render() {
     let { isLoading, error } = this.state;
     if (error) {
-      return <p>{error.message}</p>;
+      return <ErrorBox error={error} />;
     }
 
     if (isLoading) {
@@ -139,18 +141,18 @@ export class Repository extends Component {
         <>
           <h4>
             <Spinner animation="border" variant="primary" size="sm" />
-            &nbsp;Initializing Repository...
+            &nbsp;{t("Initializing Repository...")}
           </h4>
           {this.state.showLog ? (
             <>
               <Button size="sm" variant="light" onClick={() => this.setState({ showLog: false })}>
-                <FontAwesomeIcon icon={faChevronCircleUp} /> Hide Log
+                <FontAwesomeIcon icon={faChevronCircleUp} /> {t("Hide Log")}
               </Button>
               <Logs taskID={this.state.status.initTaskID} />
             </>
           ) : (
             <Button size="sm" variant="light" onClick={() => this.setState({ showLog: true })}>
-              <FontAwesomeIcon icon={faChevronCircleDown} /> Show Log
+              <FontAwesomeIcon icon={faChevronCircleDown} /> {t("Show Log")}
             </Button>
           )}
           <hr />
@@ -158,10 +160,10 @@ export class Repository extends Component {
             size="sm"
             variant="danger"
             icon={faWindowClose}
-            title="Cancel"
+            title={t("Cancel")}
             onClick={() => cancelTask(this.state.status.initTaskID)}
           >
-            Cancel Connection
+            {t("Cancel Connection")}
           </Button>
         </>
       );
@@ -172,7 +174,7 @@ export class Repository extends Component {
         <>
           <p className="text-success mb-1">
             <FontAwesomeIcon icon={faCheck} style={{ marginRight: 4 }} />
-            <span>Connected To Repository</span>
+            <span>{t("Connected To Repository")}</span>
           </p>
           <Form>
             <Row>
@@ -188,16 +190,16 @@ export class Repository extends Component {
                   />
                   &nbsp;
                   <Button data-testid="update-description" size="sm" onClick={this.updateDescription} type="button">
-                    Update Description
+                    {t("Update Description")}
                   </Button>
                 </InputGroup>
-                <Form.Control.Feedback type="invalid">Description Is Required</Form.Control.Feedback>
+                <Form.Control.Feedback type="invalid">{t("Description Is Required")}</Form.Control.Feedback>
               </Form.Group>
             </Row>
             {this.state.status.readonly && (
               <Row>
                 <Badge pill variant="warning">
-                  Repository is read-only
+                  {t("Repository is read-only")}
                 </Badge>
               </Row>
             )}
@@ -208,7 +210,7 @@ export class Repository extends Component {
               <>
                 <Row>
                   <Form.Group as={Col}>
-                    <Form.Label className="required">Server URL</Form.Label>
+                    <Form.Label className="required">{t("Server URL")}</Form.Label>
                     <Form.Control readOnly defaultValue={this.state.status.apiServerURL} />
                   </Form.Group>
                 </Row>
@@ -217,58 +219,61 @@ export class Repository extends Component {
               <>
                 <Row>
                   <Form.Group as={Col}>
-                    <Form.Label className="required">Config File</Form.Label>
+                    <Form.Label className="required">{t("Config File")}</Form.Label>
                     <Form.Control readOnly defaultValue={this.state.status.configFile} />
                   </Form.Group>
                 </Row>
                 <Row>
                   <Form.Group as={Col}>
-                    <Form.Label className="required">Provider</Form.Label>
-                    <Form.Control readOnly defaultValue={this.state.status.storage} />
+                    <Form.Label className="required">{t("Provider")}</Form.Label>
+                    <Form.Control readOnly defaultValue={t(this.state.status.storage)} />
                   </Form.Group>
                   <Form.Group as={Col}>
-                    <Form.Label className="required">Encryption Algorithm</Form.Label>
+                    <Form.Label className="required">{t("Encryption Algorithm")}</Form.Label>
                     <Form.Control readOnly defaultValue={this.state.status.encryption} />
                   </Form.Group>
                   <Form.Group as={Col}>
-                    <Form.Label className="required">Hash Algorithm</Form.Label>
+                    <Form.Label className="required">{t("Hash Algorithm")}</Form.Label>
                     <Form.Control readOnly defaultValue={this.state.status.hash} />
                   </Form.Group>
                   <Form.Group as={Col}>
-                    <Form.Label className="required">Splitter Algorithm</Form.Label>
+                    <Form.Label className="required">{t("Splitter Algorithm")}</Form.Label>
                     <Form.Control readOnly defaultValue={this.state.status.splitter} />
                   </Form.Group>
                 </Row>
                 <Row>
                   <Form.Group as={Col}>
-                    <Form.Label className="required">Repository Format</Form.Label>
+                    <Form.Label className="required">{t("Repository Format")}</Form.Label>
                     <Form.Control readOnly defaultValue={this.state.status.formatVersion} />
                   </Form.Group>
                   <Form.Group as={Col}>
-                    <Form.Label className="required">Error Correction Overhead</Form.Label>
+                    <Form.Label className="required">{t("Error Correction Overhead")}</Form.Label>
                     <Form.Control
                       readOnly
                       defaultValue={
                         this.state.status.eccOverheadPercent > 0
                           ? this.state.status.eccOverheadPercent + "%"
-                          : "Disabled"
+                          : t("Disabled")
                       }
                     />
                   </Form.Group>
                   <Form.Group as={Col}>
-                    <Form.Label className="required">Error Correction Algorithm</Form.Label>
+                    <Form.Label className="required">{t("Error Correction Algorithm")}</Form.Label>
                     <Form.Control readOnly defaultValue={this.state.status.ecc || "-"} />
                   </Form.Group>
                   <Form.Group as={Col}>
-                    <Form.Label className="required">Internal Compression</Form.Label>
-                    <Form.Control readOnly defaultValue={this.state.status.supportsContentCompression ? "yes" : "no"} />
+                    <Form.Label className="required">{t("Internal Compression")}</Form.Label>
+                    <Form.Control
+                      readOnly
+                      defaultValue={this.state.status.supportsContentCompression ? t("yes") : t("no")}
+                    />
                   </Form.Group>
                 </Row>
               </>
             )}
             <Row>
               <Form.Group as={Col}>
-                <Form.Label className="required">Connected as:</Form.Label>
+                <Form.Label className="required">{t("Connected as:")}</Form.Label>
                 <Form.Control readOnly defaultValue={this.state.status.username + "@" + this.state.status.hostname} />
               </Form.Group>
             </Row>
@@ -278,7 +283,7 @@ export class Repository extends Component {
             <Row>
               <Col>
                 <Button data-testid="disconnect" size="sm" variant="danger" onClick={this.disconnect}>
-                  Disconnect
+                  {t("Disconnect")}
                 </Button>
               </Col>
             </Row>

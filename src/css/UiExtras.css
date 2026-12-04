@@ -1,0 +1,137 @@
+/* Error / confirmation dialogs (rendered by src/i18n/errorui.js) and the
+   language switcher. Colors fall back to Bootstrap variables so this works
+   with the stock themes. */
+
+#kopia .language-switcher {
+  width: auto;
+  min-width: 8rem;
+  margin: 0 0 0 0.75rem;
+}
+
+#kopia .kopia-dialog-host {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 2000;
+  max-width: min(560px, calc(100vw - 2rem));
+}
+
+#kopia .kopia-dialog-host-modal {
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  max-width: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 1rem;
+}
+
+#kopia .kopia-dialog {
+  background: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  border: 1px solid var(--bs-border-color);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.9);
+  padding: 0.9rem 1rem 0.8rem;
+  min-width: 320px;
+  max-width: 560px;
+}
+
+#kopia .kopia-dialog-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+#kopia .kopia-dialog-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--bs-danger);
+}
+
+#kopia .kopia-dialog-x {
+  margin-left: auto;
+  background: none;
+  border: 0;
+  color: var(--bs-secondary-color);
+  font-size: 1.15rem;
+  line-height: 1;
+  padding: 0 0.2rem;
+  cursor: pointer;
+}
+
+#kopia .kopia-dialog-msg {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+#kopia .kopia-dialog-raw {
+  margin-top: 0.35rem;
+}
+
+#kopia .kopia-dialog-raw summary {
+  cursor: pointer;
+  font-size: 0.82rem;
+  color: var(--bs-secondary-color);
+}
+
+#kopia .kopia-dialog-tech {
+  font-size: 0.75rem;
+  color: var(--bs-secondary-color);
+  margin: 0.35rem 0 0.25rem;
+  font-family: monospace;
+}
+
+#kopia .kopia-dialog-raw pre {
+  margin: 0.3rem 0 0.4rem;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.78rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: rgba(127, 127, 127, 0.12);
+  border: 1px solid var(--bs-border-color);
+  border-radius: 6px;
+  max-height: 40vh;
+  overflow: auto;
+  color: var(--bs-body-color);
+}
+
+#kopia .kopia-dialog-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+#kopia .kopia-inline-error .kopia-inline-error-msg {
+  margin: 0 0 0.25rem;
+  color: var(--bs-danger);
+}
+
+#kopia .kopia-inline-error pre {
+  margin: 0.3rem 0 0.4rem;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.78rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: rgba(127, 127, 127, 0.12);
+  border: 1px solid var(--bs-border-color);
+  border-radius: 6px;
+  max-height: 40vh;
+  overflow: auto;
+  color: var(--bs-body-color);
+}
+
+#kopia .kopia-dialog-title-info {
+  color: var(--bs-primary);
+}
+
+#kopia .kopia-dialog-spacer {
+  margin-left: auto;
+}

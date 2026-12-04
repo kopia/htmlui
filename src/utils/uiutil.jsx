@@ -2,6 +2,8 @@ import { faExclamationTriangle } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React from "react";
 import { sizeDisplayName } from "./formatutils.js";
+import { getLocale, t } from "../i18n";
+import { showError } from "../i18n/errorui";
 
 export function sizeWithFailures(size, summ, bytesStringBase2) {
   if (size === undefined) {
@@ -12,10 +14,10 @@ export function sizeWithFailures(size, summ, bytesStringBase2) {
     return <span>{sizeDisplayName(size, bytesStringBase2)}</span>;
   }
 
-  let caption = "Encountered " + summ.numFailed + " errors:\n\n";
+  let caption = t("Encountered {count} errors:", { count: summ.numFailed }) + "\n\n";
   let prefix = "- ";
   if (summ.numFailed === 1) {
-    caption = "Error: ";
+    caption = t("Error:") + " ";
     prefix = "";
   }
 
@@ -40,6 +42,13 @@ export function redirect(e) {
 }
 
 export function errorAlert(err, prefix) {
+  // Chinese gets the localized card (summary + copyable original message);
+  // English keeps the exact previous alert() behavior.
+  if (getLocale() === "zh") {
+    showError(err, { title: prefix ? t(prefix) : undefined });
+    return;
+  }
+
   if (!prefix) {
     prefix = "Error";
   }
@@ -59,11 +68,11 @@ export function toAlgorithmOption(x, defaultID) {
   let text = x.id;
 
   if (x.id === defaultID) {
-    text = x.id + " (RECOMMENDED)";
+    text = t("{id} (RECOMMENDED)", { id: x.id });
   }
 
   if (x.deprecated) {
-    text = x.id + " (NOT RECOMMENDED)";
+    text = t("{id} (NOT RECOMMENDED)", { id: x.id });
   }
 
   return (

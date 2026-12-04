@@ -16,6 +16,7 @@ import { errorAlert, redirect, sizeWithFailures } from "../utils/uiutil";
 import { policyEditorURL, sourceQueryStringParams } from "../utils/policyutil";
 import { CLIEquivalent } from "../components/CLIEquivalent";
 import { UIPreferencesContext } from "../contexts/UIPreferencesContext";
+import { ErrorBox } from "../components/ErrorBox";
 
 const localSnapshots = "Local Snapshots";
 const allSnapshots = "All Snapshots";
@@ -278,7 +279,7 @@ export class Snapshots extends Component {
     let { sources, isLoading, error } = this.state;
     const { bytesStringBase2 } = this.context;
     if (error) {
-      return <p>{error.message}</p>;
+      return <ErrorBox error={error} />;
     }
     if (isLoading) {
       return <Spinner animation="border" variant="primary" />;
