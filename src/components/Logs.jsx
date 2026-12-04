@@ -81,7 +81,7 @@ export class Logs extends Component {
   formatLogParams(entry) {
     // if there are any properties other than `msg, ts, level, mod` output them as JSON.
 
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    // oxlint-disable-next-line no-unused-vars
     let { msg, ts, level, mod, ...parametersOnly } = entry;
 
     const p = JSON.stringify(parametersOnly);
