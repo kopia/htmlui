@@ -105,7 +105,7 @@ describe("Forms Utility Functions", () => {
 
     it("should return default value when property undefined", () => {
       expect(stateProperty(component, "missing")).toBe("");
-      expect(stateProperty(component, "missing", "default")).toBe("");
+      expect(stateProperty(component, "missing", "default")).toBe("default");
     });
 
     it("should handle nested properties", () => {
@@ -500,7 +500,7 @@ describe("Integrated Form Component", () => {
     });
 
     expect(stateProperty(component, "nested.deep.value")).toBe("test");
-    expect(stateProperty(component, "nested.missing", "default")).toBe("");
+    expect(stateProperty(component, "nested.missing", "default")).toBe("default");
   });
 
   it("should handle edge cases in number validation", () => {

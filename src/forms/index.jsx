@@ -27,7 +27,7 @@ export function handleChange(event, valueGetter = (x) => x.value) {
 }
 
 export function stateProperty(component, name, defaultValue = "") {
-  const value = getDeepStateProperty(component, name);
+  const value = getDeepStateProperty(component, name, defaultValue);
   return value === undefined ? defaultValue : value;
 }
 
@@ -45,7 +45,7 @@ export function valueToNumber(t) {
 }
 
 export function isInvalidNumber(v) {
-  if (v === undefined || v === "") {
+  if (v === undefined || v === null || v === "") {
     return false;
   }
 
