@@ -13,7 +13,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v1
         with:
-          node-version: 23.x
+          node-version: 24.x
       - name: Install Dependencies
         run: npm ci --no-audit
       - name: License Check
