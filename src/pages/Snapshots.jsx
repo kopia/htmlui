@@ -46,7 +46,7 @@ export class Snapshots extends Component {
   componentDidMount() {
     const { defaultSnapshotViewAll } = this.context;
     // Context is not available early enough in the constructor for preference-driven defaults.
-    // eslint-disable-next-line @eslint-react/no-set-state-in-component-did-mount -- needs this.context
+    // oxlint-disable-next-line react/no-did-mount-set-state -- needs this.context
     this.setState({
       selectedOwner: defaultSnapshotViewAll ? allSnapshots : localSnapshots,
     });
