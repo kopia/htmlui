@@ -7,6 +7,7 @@ import Tab from "react-bootstrap/Tab";
 import Tabs from "react-bootstrap/Tabs";
 import { NotificationEditor } from "../components/notifications/NotificationEditor";
 import { UIPreferencesContext } from "../contexts/UIPreferencesContext";
+import { additionalThemes } from "../additionalThemes";
 
 /**
  * Class that exports preferences
@@ -28,10 +29,19 @@ export function Preferences() {
                 value={theme}
                 onChange={(e) => setTheme(e.target.value)}
               >
-                <option value="light">light</option>
-                <option value="dark">dark</option>
-                <option value="pastel">pastel</option>
-                <option value="ocean">ocean</option>
+                <optgroup label="Kopia">
+                  <option value="light">light</option>
+                  <option value="dark">dark</option>
+                  <option value="pastel">pastel</option>
+                  <option value="ocean">ocean</option>
+                </optgroup>
+                <optgroup label="Additional Themes">
+                  {[...additionalThemes.filter((t) => t.dark), ...additionalThemes.filter((t) => !t.dark)].map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.label}
+                    </option>
+                  ))}
+                </optgroup>
               </select>
             </Form.Group>
             <Form.Group as={Col} controlId="appearance">

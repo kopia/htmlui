@@ -1,5 +1,6 @@
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./css/Theme.css";
+import "./css/AdditionalThemes.css";
 import "./css/App.css";
 import axios from "axios";
 import { React, Component } from "react";

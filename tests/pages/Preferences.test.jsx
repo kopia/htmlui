@@ -1,3 +1,4 @@
+import { additionalThemes } from "../../src/additionalThemes";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Preferences } from "../../src/pages/Preferences";
@@ -42,9 +43,16 @@ describe("Select the light theme", () => {
  *
  */
 describe("Test number of themes", () => {
-  test("Should have four themes", () => {
+  test("Should have the four Kopia themes plus the additional themes", () => {
     let theme = screen.getByRole("combobox", { name: "Select theme" });
-    expect(theme).toHaveLength(4);
+    expect(theme).toHaveLength(4 + additionalThemes.length);
+  });
+
+  test("Should list dark additional themes before light ones", () => {
+    const labels = screen.getAllByRole("option").map((o) => o.textContent);
+    const firstDark = additionalThemes.find((t) => t.dark).label;
+    const firstLight = additionalThemes.find((t) => !t.dark).label;
+    expect(labels.indexOf(firstDark)).toBeLessThan(labels.indexOf(firstLight));
   });
 });
 

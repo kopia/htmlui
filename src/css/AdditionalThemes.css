@@ -1,0 +1,869 @@
+/* Additional themes based on the color schemes bundled with Sublime Text (default and legacy) and the MarkdownEditing package. */
+
+/* Breakers */
+.theme-breakers {
+  --background-color: #fcfdfd;
+  --color-primary: #5fb4b4;
+  --color-secondary: #80b979;
+  --color-warning: #f9ae58;
+  --color-success: #f9ae58;
+  --color-submit: #5fb4b4;
+  --color-select: #d8dcdf;
+  --color-link: #ac7a68;
+  --color-light: #999999;
+
+  --color-text: #000000;
+  --color-text-body: #333333;
+  --color-text-nav: #333333;
+  --color-text-form-help: #999999;
+
+  --color-error: #ec5f66;
+  --color-danger: #ec5f66;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #5b89b4;
+  --color-badge-secondary: #787a7d;
+  --color-badge-info: #159489;
+  --color-badge-danger: #f3712b;
+  --color-badge-success: #5da745;
+}
+
+/* Celeste */
+.theme-celeste {
+  --background-color: #ffffff;
+  --color-primary: #f58a3d;
+  --color-secondary: #957350;
+  --color-warning: #f58a3d;
+  --color-success: #22c3a8;
+  --color-submit: #f58a3d;
+  --color-select: #eeeeee;
+  --color-link: #957350;
+  --color-light: #888888;
+
+  --color-text: #000000;
+  --color-text-body: #000000;
+  --color-text-nav: #000000;
+  --color-text-form-help: #888888;
+
+  --color-error: #e46767;
+  --color-danger: #e46767;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #5b89b4;
+  --color-badge-secondary: #787a7d;
+  --color-badge-info: #159489;
+  --color-badge-danger: #f3712b;
+  --color-badge-success: #5da745;
+}
+
+/* Mariana */
+.theme-mariana {
+  --background-color: #303841;
+  --color-primary: #5fb4b4;
+  --color-secondary: #99c794;
+  --color-warning: #f9ae58;
+  --color-success: #f9ae58;
+  --color-submit: #5fb4b4;
+  --color-select: #3d454e;
+  --color-link: #5fb4b4;
+  --color-light: #a6acb9;
+
+  --color-text: #000000;
+  --color-text-body: #d8dee9;
+  --color-text-nav: #d8dee9;
+  --color-text-form-help: #a6acb9;
+
+  --color-error: #ec5f66;
+  --color-danger: #ec5f66;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #47729a;
+  --color-badge-secondary: #6e7072;
+  --color-badge-info: #127d74;
+  --color-badge-danger: #c14b0b;
+  --color-badge-success: #498235;
+}
+
+/* Monokai */
+.theme-monokai {
+  --background-color: #282923;
+  --color-primary: #67d8ef;
+  --color-secondary: #e7db74;
+  --color-warning: #e7db74;
+  --color-success: #ac80ff;
+  --color-submit: #67d8ef;
+  --color-select: #3e3d32;
+  --color-link: #67d8ef;
+  --color-light: #74705d;
+
+  --color-text: #000000;
+  --color-text-body: #f8f8f2;
+  --color-text-nav: #f8f8f2;
+  --color-text-form-help: #74705d;
+
+  --color-error: #f92472;
+  --color-danger: #f92472;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #47729a;
+  --color-badge-secondary: #6e7072;
+  --color-badge-info: #127d74;
+  --color-badge-danger: #c14b0b;
+  --color-badge-success: #498235;
+}
+
+/* Sixteen */
+.theme-sixteen {
+  --background-color: #ffffff;
+  --color-primary: #3c97dd;
+  --color-secondary: #9dbf40;
+  --color-warning: #f09642;
+  --color-success: #f09642;
+  --color-submit: #3c97dd;
+  --color-select: #ededed;
+  --color-link: #d2322d;
+  --color-light: #a1a1a1;
+
+  --color-text: #000000;
+  --color-text-body: #545454;
+  --color-text-nav: #545454;
+  --color-text-form-help: #a1a1a1;
+
+  --color-error: #d2322d;
+  --color-danger: #d2322d;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #5b89b4;
+  --color-badge-secondary: #787a7d;
+  --color-badge-info: #159489;
+  --color-badge-danger: #f3712b;
+  --color-badge-success: #5da745;
+}
+
+/* All Hallow's Eve */
+.theme-all-hallow-s-eve {
+  --background-color: #000000;
+  --color-primary: #cc7833;
+  --color-secondary: #66cc33;
+  --color-warning: #cc7833;
+  --color-success: #3387cc;
+  --color-submit: #cc7833;
+  --color-select: #333300;
+  --color-link: #c83730;
+  --color-light: #9933cc;
+
+  --color-text: #000000;
+  --color-text-body: #ffffff;
+  --color-text-nav: #ffffff;
+  --color-text-form-help: #9933cc;
+
+  --color-error: #c83730;
+  --color-danger: #c83730;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #47729a;
+  --color-badge-secondary: #6e7072;
+  --color-badge-info: #127d74;
+  --color-badge-danger: #c14b0b;
+  --color-badge-success: #498235;
+}
+
+/* Amy */
+.theme-amy {
+  --background-color: #200020;
+  --color-primary: #50a0a0;
+  --color-secondary: #60b0ff;
+  --color-warning: #c49508;
+  --color-success: #7090b0;
+  --color-submit: #50a0a0;
+  --color-select: #380018;
+  --color-link: #50a0a0;
+  --color-light: #81729b;
+
+  --color-text: #000000;
+  --color-text-body: #d0d0ff;
+  --color-text-nav: #d0d0ff;
+  --color-text-form-help: #81729b;
+
+  --color-error: #e06c75;
+  --color-danger: #e06c75;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #47729a;
+  --color-badge-secondary: #6e7072;
+  --color-badge-info: #127d74;
+  --color-badge-danger: #c14b0b;
+  --color-badge-success: #498235;
+}
+
+/* Blackboard */
+.theme-blackboard {
+  --background-color: #0c1021;
+  --color-primary: #fbde2d;
+  --color-secondary: #61ce3c;
+  --color-warning: #fbde2d;
+  --color-success: #d8fa3c;
+  --color-submit: #8da6ce;
+  --color-select: #1a1e2e;
+  --color-link: #fbde2d;
+  --color-light: #aeaeae;
+
+  --color-text: #000000;
+  --color-text-body: #f8f8f8;
+  --color-text-nav: #f8f8f8;
+  --color-text-form-help: #aeaeae;
+
+  --color-error: #e06c75;
+  --color-danger: #e06c75;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #47729a;
+  --color-badge-secondary: #6e7072;
+  --color-badge-info: #127d74;
+  --color-badge-danger: #c14b0b;
+  --color-badge-success: #498235;
+}
+
+/* Cobalt */
+.theme-cobalt {
+  --background-color: #002240;
+  --color-primary: #ffb054;
+  --color-secondary: #80ffbb;
+  --color-warning: #ffb054;
+  --color-success: #80ffbb;
+  --color-submit: #ffb054;
+  --color-select: #00162a;
+  --color-link: #ffb054;
+  --color-light: #0088ff;
+
+  --color-text: #000000;
+  --color-text-body: #ffffff;
+  --color-text-nav: #ffffff;
+  --color-text-form-help: #0088ff;
+
+  --color-error: #ff628c;
+  --color-danger: #ff628c;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #47729a;
+  --color-badge-secondary: #6e7072;
+  --color-badge-info: #127d74;
+  --color-badge-danger: #c14b0b;
+  --color-badge-success: #498235;
+}
+
+/* Dawn */
+.theme-dawn {
+  --background-color: #f9f9f9;
+  --color-primary: #693a17;
+  --color-secondary: #0b6125;
+  --color-warning: #693a17;
+  --color-success: #691c97;
+  --color-submit: #693a17;
+  --color-select: #dfe7f1;
+  --color-link: #693a17;
+  --color-light: #5a525f;
+
+  --color-text: #ffffff;
+  --color-text-body: #080808;
+  --color-text-nav: #080808;
+  --color-text-form-help: #5a525f;
+
+  --color-error: #811f24;
+  --color-danger: #811f24;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #5b89b4;
+  --color-badge-secondary: #787a7d;
+  --color-badge-info: #159489;
+  --color-badge-danger: #f3712b;
+  --color-badge-success: #5da745;
+}
+
+/* Eiffel */
+.theme-eiffel {
+  --background-color: #ffffff;
+  --color-primary: #0000a2;
+  --color-secondary: #6d79de;
+  --color-warning: #e1704b;
+  --color-success: #6d79de;
+  --color-submit: #0000a2;
+  --color-select: #ededed;
+  --color-link: #0000a2;
+  --color-light: #00b418;
+
+  --color-text: #ffffff;
+  --color-text-body: #000000;
+  --color-text-nav: #000000;
+  --color-text-form-help: #00b418;
+
+  --color-error: #cd0000;
+  --color-danger: #cd0000;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #5b89b4;
+  --color-badge-secondary: #787a7d;
+  --color-badge-info: #159489;
+  --color-badge-danger: #f3712b;
+  --color-badge-success: #5da745;
+}
+
+/* Espresso Libre */
+.theme-espresso-libre {
+  --background-color: #2a211c;
+  --color-primary: #ff9358;
+  --color-secondary: #049b0a;
+  --color-warning: #ff9358;
+  --color-success: #44aa43;
+  --color-submit: #ff9358;
+  --color-select: #3a312c;
+  --color-link: #ff9358;
+  --color-light: #0066ff;
+
+  --color-text: #000000;
+  --color-text-body: #bdae9d;
+  --color-text-nav: #bdae9d;
+  --color-text-form-help: #0066ff;
+
+  --color-error: #e06c75;
+  --color-danger: #e06c75;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #47729a;
+  --color-badge-secondary: #6e7072;
+  --color-badge-info: #127d74;
+  --color-badge-danger: #c14b0b;
+  --color-badge-success: #498235;
+}
+
+/* IDLE */
+.theme-idle {
+  --background-color: #ffffff;
+  --color-primary: #21439c;
+  --color-secondary: #00a33f;
+  --color-warning: #ff5600;
+  --color-success: #a535ae;
+  --color-submit: #21439c;
+  --color-select: #ededed;
+  --color-link: #21439c;
+  --color-light: #919191;
+
+  --color-text: #ffffff;
+  --color-text-body: #000000;
+  --color-text-nav: #000000;
+  --color-text-form-help: #919191;
+
+  --color-error: #d2475a;
+  --color-danger: #d2475a;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #5b89b4;
+  --color-badge-secondary: #787a7d;
+  --color-badge-info: #159489;
+  --color-badge-danger: #f3712b;
+  --color-badge-success: #5da745;
+}
+
+/* LAZY */
+.theme-lazy {
+  --background-color: #ffffff;
+  --color-primary: #ff7800;
+  --color-secondary: #409b1c;
+  --color-warning: #ff7800;
+  --color-success: #3b5bb5;
+  --color-submit: #3b5bb5;
+  --color-select: #f6fdcd;
+  --color-link: #409b1c;
+  --color-light: #8c868f;
+
+  --color-text: #000000;
+  --color-text-body: #000000;
+  --color-text-nav: #000000;
+  --color-text-form-help: #8c868f;
+
+  --color-error: #d2475a;
+  --color-danger: #d2475a;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #5b89b4;
+  --color-badge-secondary: #787a7d;
+  --color-badge-info: #159489;
+  --color-badge-danger: #f3712b;
+  --color-badge-success: #5da745;
+}
+
+/* Mac Classic */
+.theme-mac-classic {
+  --background-color: #ffffff;
+  --color-primary: #0000a2;
+  --color-secondary: #036a07;
+  --color-warning: #e1704b;
+  --color-success: #0000cd;
+  --color-submit: #0000a2;
+  --color-select: #ededed;
+  --color-link: #0000a2;
+  --color-light: #0066ff;
+
+  --color-text: #ffffff;
+  --color-text-body: #000000;
+  --color-text-nav: #000000;
+  --color-text-form-help: #0066ff;
+
+  --color-error: #d2475a;
+  --color-danger: #d2475a;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #5b89b4;
+  --color-badge-secondary: #787a7d;
+  --color-badge-info: #159489;
+  --color-badge-danger: #f3712b;
+  --color-badge-success: #5da745;
+}
+
+/* MagicWB (Amiga) */
+.theme-magicwb-amiga {
+  --background-color: #969696;
+  --color-primary: #3a68a3;
+  --color-secondary: #525252;
+  --color-warning: #e1704b;
+  --color-success: #525252;
+  --color-submit: #3a68a3;
+  --color-select: #8b8b8b;
+  --color-link: #000000;
+  --color-light: #8d2e75;
+
+  --color-text: #000000;
+  --color-text-body: #000000;
+  --color-text-nav: #000000;
+  --color-text-form-help: #8d2e75;
+
+  --color-error: #ffa995;
+  --color-danger: #ffa995;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #5b89b4;
+  --color-badge-secondary: #787a7d;
+  --color-badge-info: #159489;
+  --color-badge-danger: #f3712b;
+  --color-badge-success: #5da745;
+}
+
+/* Monokai Bright */
+.theme-monokai-bright {
+  --background-color: #272822;
+  --color-primary: #a6e22e;
+  --color-secondary: #e6db74;
+  --color-warning: #e6db74;
+  --color-success: #ae81ff;
+  --color-submit: #a6e22e;
+  --color-select: #3e3d32;
+  --color-link: #a6e22e;
+  --color-light: #75715e;
+
+  --color-text: #000000;
+  --color-text-body: #f8f8f2;
+  --color-text-nav: #f8f8f2;
+  --color-text-form-help: #75715e;
+
+  --color-error: #f92672;
+  --color-danger: #f92672;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #47729a;
+  --color-badge-secondary: #6e7072;
+  --color-badge-info: #127d74;
+  --color-badge-danger: #c14b0b;
+  --color-badge-success: #498235;
+}
+
+/* Pastels on Dark */
+.theme-pastels-on-dark {
+  --background-color: #211e1e;
+  --color-primary: #a1a1ff;
+  --color-secondary: #ad9361;
+  --color-warning: #e1c96b;
+  --color-success: #e1c96b;
+  --color-submit: #a1a1ff;
+  --color-select: #353030;
+  --color-link: #a1a1ff;
+  --color-light: #878585;
+
+  --color-text: #000000;
+  --color-text-body: #dadada;
+  --color-text-nav: #dadada;
+  --color-text-form-help: #878585;
+
+  --color-error: #e06c75;
+  --color-danger: #e06c75;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #47729a;
+  --color-badge-secondary: #6e7072;
+  --color-badge-info: #127d74;
+  --color-badge-danger: #c14b0b;
+  --color-badge-success: #498235;
+}
+
+/* Slush & Poppies */
+.theme-slush-poppies {
+  --background-color: #f1f1f1;
+  --color-primary: #2060a0;
+  --color-secondary: #a08000;
+  --color-warning: #a08000;
+  --color-success: #0080a0;
+  --color-submit: #a08000;
+  --color-select: #cdcdcd;
+  --color-link: #800000;
+  --color-light: #406040;
+
+  --color-text: #ffffff;
+  --color-text-body: #000000;
+  --color-text-nav: #000000;
+  --color-text-form-help: #406040;
+
+  --color-error: #800000;
+  --color-danger: #800000;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #5b89b4;
+  --color-badge-secondary: #787a7d;
+  --color-badge-info: #159489;
+  --color-badge-danger: #f3712b;
+  --color-badge-success: #5da745;
+}
+
+/* Solarized (Dark) */
+.theme-solarized-dark {
+  --background-color: #042029;
+  --color-primary: #268bd2;
+  --color-secondary: #2aa198;
+  --color-warning: #c49508;
+  --color-success: #d33682;
+  --color-submit: #268bd2;
+  --color-select: #0a2933;
+  --color-link: #268bd2;
+  --color-light: #586e75;
+
+  --color-text: #000000;
+  --color-text-body: #839496;
+  --color-text-nav: #839496;
+  --color-text-form-help: #586e75;
+
+  --color-error: #e06c75;
+  --color-danger: #e06c75;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #47729a;
+  --color-badge-secondary: #6e7072;
+  --color-badge-info: #127d74;
+  --color-badge-danger: #c14b0b;
+  --color-badge-success: #498235;
+}
+
+/* Solarized (Light) */
+.theme-solarized-light {
+  --background-color: #fdf6e3;
+  --color-primary: #268bd2;
+  --color-secondary: #2aa198;
+  --color-warning: #e1704b;
+  --color-success: #d33682;
+  --color-submit: #268bd2;
+  --color-select: #f0ebda;
+  --color-link: #d33682;
+  --color-light: #a2aba6;
+
+  --color-text: #000000;
+  --color-text-body: #586e75;
+  --color-text-nav: #586e75;
+  --color-text-form-help: #a2aba6;
+
+  --color-error: #d2475a;
+  --color-danger: #d2475a;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #5b89b4;
+  --color-badge-secondary: #787a7d;
+  --color-badge-info: #159489;
+  --color-badge-danger: #f3712b;
+  --color-badge-success: #5da745;
+}
+
+/* SpaceCadet */
+.theme-spacecadet {
+  --background-color: #0d0d0d;
+  --color-primary: #9ebf60;
+  --color-secondary: #8a4b66;
+  --color-warning: #a8885a;
+  --color-success: #a8885a;
+  --color-submit: #8a4b66;
+  --color-select: #1e1e1d;
+  --color-link: #9ebf60;
+  --color-light: #7f8478;
+
+  --color-text: #000000;
+  --color-text-body: #dde6cf;
+  --color-text-nav: #dde6cf;
+  --color-text-form-help: #7f8478;
+
+  --color-error: #e06c75;
+  --color-danger: #e06c75;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #47729a;
+  --color-badge-secondary: #6e7072;
+  --color-badge-info: #127d74;
+  --color-badge-danger: #c14b0b;
+  --color-badge-success: #498235;
+}
+
+/* Sunburst */
+.theme-sunburst {
+  --background-color: #000000;
+  --color-primary: #dad085;
+  --color-secondary: #65b042;
+  --color-warning: #dad085;
+  --color-success: #3387cc;
+  --color-submit: #dad085;
+  --color-select: #0d0d0d;
+  --color-link: #dad085;
+  --color-light: #aeaeae;
+
+  --color-text: #000000;
+  --color-text-body: #f8f8f8;
+  --color-text-nav: #f8f8f8;
+  --color-text-form-help: #aeaeae;
+
+  --color-error: #e06c75;
+  --color-danger: #e06c75;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #47729a;
+  --color-badge-secondary: #6e7072;
+  --color-badge-info: #127d74;
+  --color-badge-danger: #c14b0b;
+  --color-badge-success: #498235;
+}
+
+/* Twilight */
+.theme-twilight {
+  --background-color: #141414;
+  --color-primary: #dad085;
+  --color-secondary: #7b7b7b;
+  --color-warning: #dad085;
+  --color-success: #7b7b7b;
+  --color-submit: #dad085;
+  --color-select: #1b1b1b;
+  --color-link: #dad085;
+  --color-light: #5f5a60;
+
+  --color-text: #000000;
+  --color-text-body: #f8f8f8;
+  --color-text-nav: #f8f8f8;
+  --color-text-form-help: #5f5a60;
+
+  --color-error: #cf6a4c;
+  --color-danger: #cf6a4c;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #47729a;
+  --color-badge-secondary: #6e7072;
+  --color-badge-info: #127d74;
+  --color-badge-danger: #c14b0b;
+  --color-badge-success: #498235;
+}
+
+/* Zenburnesque */
+.theme-zenburnesque {
+  --background-color: #404040;
+  --color-primary: #ffcc66;
+  --color-secondary: #6080ff;
+  --color-warning: #ffcc66;
+  --color-success: #22c0ff;
+  --color-submit: #ffcc66;
+  --color-select: #4e4a40;
+  --color-link: #ffcc66;
+  --color-light: #709070;
+
+  --color-text: #000000;
+  --color-text-body: #dedede;
+  --color-text-nav: #dedede;
+  --color-text-form-help: #709070;
+
+  --color-error: #ff2020;
+  --color-danger: #ff2020;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #47729a;
+  --color-badge-secondary: #6e7072;
+  --color-badge-info: #127d74;
+  --color-badge-danger: #c14b0b;
+  --color-badge-success: #498235;
+}
+
+/* iPlastic */
+.theme-iplastic {
+  --background-color: #eeeeee;
+  --color-primary: #ff8000;
+  --color-secondary: #009933;
+  --color-warning: #ff8000;
+  --color-success: #0066ff;
+  --color-submit: #ff8000;
+  --color-select: #d6d6d6;
+  --color-link: #0000ff;
+  --color-light: #0066ff;
+
+  --color-text: #000000;
+  --color-text-body: #000000;
+  --color-text-nav: #000000;
+  --color-text-form-help: #0066ff;
+
+  --color-error: #ff0000;
+  --color-danger: #ff0000;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #5b89b4;
+  --color-badge-secondary: #787a7d;
+  --color-badge-info: #159489;
+  --color-badge-danger: #f3712b;
+  --color-badge-success: #5da745;
+}
+
+/* MarkdownEditor-ArcDark */
+.theme-markdowneditor-arcdark {
+  --background-color: #383c4a;
+  --color-primary: #9e79d0;
+  --color-secondary: #4398f0;
+  --color-warning: #ddb700;
+  --color-success: #bbcf54;
+  --color-submit: #9e79d0;
+  --color-select: #2d3036;
+  --color-link: #4398f0;
+  --color-light: #a5a7ae;
+
+  --color-text: #000000;
+  --color-text-body: #ffffff;
+  --color-text-nav: #ffffff;
+  --color-text-form-help: #a5a7ae;
+
+  --color-error: #c77e77;
+  --color-danger: #c77e77;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #47729a;
+  --color-badge-secondary: #6e7072;
+  --color-badge-info: #127d74;
+  --color-badge-danger: #c14b0b;
+  --color-badge-success: #498235;
+}
+
+/* MarkdownEditor-Dark */
+.theme-markdowneditor-dark {
+  --background-color: #131313;
+  --color-primary: #9e79d0;
+  --color-secondary: #4398f0;
+  --color-warning: #ddb700;
+  --color-success: #89ac3e;
+  --color-submit: #9e79d0;
+  --color-select: #191919;
+  --color-link: #9e79d0;
+  --color-light: #666666;
+
+  --color-text: #000000;
+  --color-text-body: #aaaaaa;
+  --color-text-nav: #aaaaaa;
+  --color-text-form-help: #666666;
+
+  --color-error: #f92672;
+  --color-danger: #f92672;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #47729a;
+  --color-badge-secondary: #6e7072;
+  --color-badge-info: #127d74;
+  --color-badge-danger: #c14b0b;
+  --color-badge-success: #498235;
+}
+
+/* MarkdownEditor-Focus */
+.theme-markdowneditor-focus {
+  --background-color: #cccccc;
+  --color-primary: #61862f;
+  --color-secondary: #bc670f;
+  --color-warning: #bc670f;
+  --color-success: #7653c1;
+  --color-submit: #61862f;
+  --color-select: #f3f3f3;
+  --color-link: #6700b9;
+  --color-light: #898989;
+
+  --color-text: #000000;
+  --color-text-body: #525252;
+  --color-text-nav: #525252;
+  --color-text-form-help: #898989;
+
+  --color-error: #f92672;
+  --color-danger: #f92672;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #5b89b4;
+  --color-badge-secondary: #787a7d;
+  --color-badge-info: #159489;
+  --color-badge-danger: #f3712b;
+  --color-badge-success: #5da745;
+}
+
+/* MarkdownEditor-Yellow */
+.theme-markdowneditor-yellow {
+  --background-color: #efe9b7;
+  --color-primary: #7a8424;
+  --color-secondary: #c7660c;
+  --color-warning: #c7660c;
+  --color-success: #8c5296;
+  --color-submit: #7a8424;
+  --color-select: #eae3b2;
+  --color-link: #8c5296;
+  --color-light: #a99777;
+
+  --color-text: #ffffff;
+  --color-text-body: #705442;
+  --color-text-nav: #705442;
+  --color-text-form-help: #a99777;
+
+  --color-error: #533228;
+  --color-danger: #533228;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #5b89b4;
+  --color-badge-secondary: #787a7d;
+  --color-badge-info: #159489;
+  --color-badge-danger: #f3712b;
+  --color-badge-success: #5da745;
+}
+
+/* MarkdownEditor */
+.theme-markdowneditor {
+  --background-color: #ececec;
+  --color-primary: #61862f;
+  --color-secondary: #bc670f;
+  --color-warning: #bc670f;
+  --color-success: #7653c1;
+  --color-submit: #61862f;
+  --color-select: #d3d3d3;
+  --color-link: #61862f;
+  --color-light: #999999;
+
+  --color-text: #000000;
+  --color-text-body: #555555;
+  --color-text-nav: #555555;
+  --color-text-form-help: #999999;
+
+  --color-error: #f92672;
+  --color-danger: #f92672;
+
+  --color-badge-warning: #c49508;
+  --color-badge-primary: #5b89b4;
+  --color-badge-secondary: #787a7d;
+  --color-badge-info: #159489;
+  --color-badge-danger: #f3712b;
+  --color-badge-success: #5da745;
+}
