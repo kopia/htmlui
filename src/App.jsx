@@ -11,6 +11,7 @@ import { Policies } from "./pages/Policies";
 import { Repository } from "./pages/Repository";
 import { Task } from "./pages/Task";
 import { Tasks } from "./pages/Tasks";
+import { Mounts } from "./pages/Mounts";
 import { Snapshots } from "./pages/Snapshots";
 import { SnapshotCreate } from "./pages/SnapshotCreate";
 import { SnapshotDirectory } from "./pages/SnapshotDirectory";
@@ -25,12 +26,14 @@ export default class App extends Component {
 
     this.state = {
       runningTaskCount: 0,
+      mountCount: 0,
       isFetching: false,
       repoDescription: "",
       isRepositoryConnected: false,
     };
 
     this.fetchTaskSummary = this.fetchTaskSummary.bind(this);
+    this.fetchMountCount = this.fetchMountCount.bind(this);
     this.repositoryUpdated = this.repositoryUpdated.bind(this);
     this.repositoryDescriptionUpdated = this.repositoryDescriptionUpdated.bind(this);
     this.fetchInitialRepositoryDescription = this.fetchInitialRepositoryDescription.bind(this);
@@ -52,6 +55,8 @@ export default class App extends Component {
 
     this.fetchInitialRepositoryDescription();
     this.taskSummaryInterval = window.setInterval(this.fetchTaskSummary, 5000);
+    this.fetchMountCount();
+    this.mountCountInterval = window.setInterval(this.fetchMountCount, 5000);
   }
 
   fetchInitialRepositoryDescription() {
@@ -87,8 +92,20 @@ export default class App extends Component {
     }
   }
 
+  fetchMountCount() {
+    axios
+      .get("/api/v1/mounts")
+      .then((result) => {
+        this.setState({ mountCount: (result.data.items || []).length });
+      })
+      .catch((_) => {
+        this.setState({ mountCount: 0 });
+      });
+  }
+
   componentWillUnmount() {
     window.clearInterval(this.taskSummaryInterval);
+    window.clearInterval(this.mountCountInterval);
   }
 
   // this is invoked via AppContext whenever repository is connected, disconnected, etc.
@@ -108,7 +125,7 @@ export default class App extends Component {
   }
 
   render() {
-    const { uiPrefs, runningTaskCount, isRepositoryConnected } = this.state;
+    const { uiPrefs, runningTaskCount, mountCount, isRepositoryConnected } = this.state;
 
     return (
       <Router>
@@ -155,6 +172,18 @@ export default class App extends Component {
                       <>{runningTaskCount > 0 && <>({runningTaskCount})</>}</>
                     </NavLink>
                   </span>
+                  <span className="d-inline-block" data-toggle="tooltip" title="Repository is not connected">
+                    <NavLink
+                      data-testid="tab-mounts"
+                      title=""
+                      data-title="Mounts"
+                      className={isRepositoryConnected ? "nav-link" : "nav-link disabled"}
+                      to="/mounts"
+                    >
+                      Mounts
+                      <>{mountCount > 0 && <>({mountCount})</>}</>
+                    </NavLink>
+                  </span>
                   <NavLink data-testid="tab-repo" data-title="Repository" className="nav-link" to="/repo">
                     Repository
                   </NavLink>
@@ -185,6 +214,7 @@ export default class App extends Component {
                 <Route path="policies" element={<Policies />} />
                 <Route path="tasks/:tid" element={<Task />} />
                 <Route path="tasks" element={<Tasks />} />
+                <Route path="mounts" element={<Mounts />} />
                 <Route path="repo" element={<Repository />} />
                 <Route path="preferences" element={<Preferences />} />
                 <Route path="/" element={<Navigate to="/snapshots" />} />
