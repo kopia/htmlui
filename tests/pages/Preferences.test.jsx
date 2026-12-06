@@ -59,6 +59,15 @@ describe("Test number of themes", () => {
 /**
  *
  */
+describe("Theme preview", () => {
+  test("Should show a preview tile for every theme", () => {
+    expect(screen.getAllByRole("radio")).toHaveLength(4 + additionalThemes.length);
+  });
+});
+
+/**
+ *
+ */
 describe("Test byte representation", () => {
   test("Should have two options", () => {
     let theme = screen.getByRole("combobox", {
