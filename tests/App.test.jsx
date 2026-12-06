@@ -2,7 +2,8 @@ import { render, screen, waitFor } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import { vi } from "vitest";
 import React from "react";
-import App from "../src/App";
+import App, { SnapshotsNavLink } from "../src/App";
+import { MemoryRouter } from "react-router";
 import { setupAPIMock } from "./testutils/api-mocks";
 import axios from "axios";
 
@@ -178,7 +179,7 @@ describe("App Component - Navigation", () => {
 
     const mountsTab = screen.getByTestId("tab-mounts");
     expect(mountsTab).toBeInTheDocument();
-    expect(mountsTab).toHaveAttribute("href", "/mounts");
+    expect(mountsTab).toHaveAttribute("href", "/snapshots/mounts");
   });
 
   test("navigates to repository page when clicking repository tab", async () => {
@@ -349,6 +350,27 @@ describe("App Component - Mount Count", () => {
     await renderAndWait(<App />);
 
     expect(screen.getByTestId("tab-mounts").textContent).toBe("Mounts");
+  });
+});
+
+describe("SnapshotsNavLink", () => {
+  const renderAt = (path) =>
+    render(
+      <MemoryRouter initialEntries={[path]}>
+        <SnapshotsNavLink className="nav-link" to="/snapshots" data-testid="snapshots-link">
+          Snapshots
+        </SnapshotsNavLink>
+      </MemoryRouter>,
+    );
+
+  test("is active on snapshot pages", () => {
+    renderAt("/snapshots/dir/kabc123");
+    expect(screen.getByTestId("snapshots-link").className).toBe("nav-link active");
+  });
+
+  test("is not active on the Mounts page", () => {
+    renderAt("/snapshots/mounts");
+    expect(screen.getByTestId("snapshots-link").className).toBe("nav-link");
   });
 });
 
