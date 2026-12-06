@@ -14,7 +14,8 @@ const DEFAULT_PREFERENCES = {
 } as SerializedUIPreferences;
 const PREFERENCES_URL = "/api/v1/ui-preferences";
 
-export type Theme = "light" | "dark" | "pastel" | "ocean";
+// "light" | "dark" | "pastel" | "ocean" or one of the ids in additionalThemes
+export type Theme = string;
 export type PageSize = 10 | 20 | 30 | 40 | 50 | 100;
 export type FontSize = "fs-6" | "fs-5" | "fs-4";
 
