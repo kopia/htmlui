@@ -82,6 +82,7 @@ class SnapshotCreateInternal extends Component {
     this.maybeResolveCurrentPath(this.state.lastResolvedPath);
 
     if (this.state.estimateTaskVisible && this.state.lastEstimatedPath !== this.state.resolvedSource.path) {
+      // oxlint-disable-next-line react/no-did-update-set-state -- guarded by condition, cannot loop
       this.setState({
         estimateTaskVisible: false,
       });
