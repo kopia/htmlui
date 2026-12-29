@@ -2,7 +2,8 @@ import { render, screen, waitFor } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import { vi } from "vitest";
 import React from "react";
-import App from "../src/App";
+import App, { SnapshotsNavLink } from "../src/App";
+import { MemoryRouter } from "react-router";
 import { setupAPIMock } from "./testutils/api-mocks";
 import axios from "axios";
 
@@ -37,6 +38,10 @@ vi.mock("../src/pages/Policy", () => ({
 
 vi.mock("../src/pages/Tasks", () => ({
   Tasks: () => <div data-testid="tasks-page">Tasks Page</div>,
+}));
+
+vi.mock("../src/pages/Mounts", () => ({
+  Mounts: () => <div data-testid="mounts-page">Mounts Page</div>,
 }));
 
 vi.mock("../src/pages/Task", () => ({
@@ -139,6 +144,7 @@ describe("App Component - Navigation", () => {
     expect(screen.getByTestId("tab-snapshots")).toBeInTheDocument();
     expect(screen.getByTestId("tab-policies")).toBeInTheDocument();
     expect(screen.getByTestId("tab-tasks")).toBeInTheDocument();
+    expect(screen.getByTestId("tab-mounts")).toBeInTheDocument();
     expect(screen.getByTestId("tab-repo")).toBeInTheDocument();
     expect(screen.getByTestId("tab-preferences")).toBeInTheDocument();
   });
@@ -166,6 +172,14 @@ describe("App Component - Navigation", () => {
     const tasksTab = screen.getByTestId("tab-tasks");
     expect(tasksTab).toBeInTheDocument();
     expect(tasksTab).toHaveAttribute("href", "/tasks");
+  });
+
+  test("navigates to mounts page when clicking mounts tab", async () => {
+    await renderAndWait(<App />);
+
+    const mountsTab = screen.getByTestId("tab-mounts");
+    expect(mountsTab).toBeInTheDocument();
+    expect(mountsTab).toHaveAttribute("href", "/snapshots/mounts");
   });
 
   test("navigates to repository page when clicking repository tab", async () => {
@@ -216,6 +230,7 @@ describe("App Component - Repository State", () => {
     expect(screen.getByTestId("tab-snapshots").className).toContain("disabled");
     expect(screen.getByTestId("tab-policies").className).toContain("disabled");
     expect(screen.getByTestId("tab-tasks").className).toContain("disabled");
+    expect(screen.getByTestId("tab-mounts").className).toContain("disabled");
   });
 
   test("repository and preferences tabs remain enabled when disconnected", async () => {
@@ -299,6 +314,63 @@ describe("App Component - Task Count", () => {
     // Verify task tab exists and is enabled when repository is connected
     const tasksTab = screen.getByTestId("tab-tasks");
     expect(tasksTab.className).not.toContain("disabled");
+  });
+});
+
+describe("App Component - Mount Count", () => {
+  test("shows no count when nothing is mounted", async () => {
+    axiosMock.onGet("/api/v1/mounts").reply(200, { items: [] });
+
+    await renderAndWait(<App />);
+
+    await waitFor(() => {
+      expect(axiosMock.history.get.some((req) => req.url === "/api/v1/mounts")).toBe(true);
+    });
+    expect(screen.getByTestId("tab-mounts").textContent).toBe("Mounts");
+  });
+
+  test("shows number of mounted snapshots in navigation", async () => {
+    axiosMock.onGet("/api/v1/mounts").reply(200, {
+      items: [
+        { path: "W:", root: "kabc123" },
+        { path: "X:", root: "kdef456" },
+      ],
+    });
+
+    await renderAndWait(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByTestId("tab-mounts").textContent).toBe("Mounts(2)");
+    });
+  });
+
+  test("handles mount list fetch error gracefully", async () => {
+    axiosMock.onGet("/api/v1/mounts").reply(500);
+
+    await renderAndWait(<App />);
+
+    expect(screen.getByTestId("tab-mounts").textContent).toBe("Mounts");
+  });
+});
+
+describe("SnapshotsNavLink", () => {
+  const renderAt = (path) =>
+    render(
+      <MemoryRouter initialEntries={[path]}>
+        <SnapshotsNavLink className="nav-link" to="/snapshots" data-testid="snapshots-link">
+          Snapshots
+        </SnapshotsNavLink>
+      </MemoryRouter>,
+    );
+
+  test("is active on snapshot pages", () => {
+    renderAt("/snapshots/dir/kabc123");
+    expect(screen.getByTestId("snapshots-link").className).toBe("nav-link active");
+  });
+
+  test("is not active on the Mounts page", () => {
+    renderAt("/snapshots/mounts");
+    expect(screen.getByTestId("snapshots-link").className).toBe("nav-link");
   });
 });
 
