@@ -10,6 +10,7 @@ import { PolicyEditor } from "../components/policy-editor/PolicyEditor";
 import { SnapshotEstimation } from "../components/SnapshotEstimation";
 import { RequiredDirectory } from "../forms/RequiredDirectory";
 import { CLIEquivalent } from "../components/CLIEquivalent";
+import { sourceQueryStringParams } from "../utils/policyutil";
 import { errorAlert, redirect } from "../utils/uiutil";
 import { GoBackButton } from "../components/GoBackButton";
 import PropTypes from "prop-types";
@@ -24,6 +25,7 @@ class SnapshotCreateInternal extends Component {
       lastEstimatedPath: "",
       policyEditorVisibleFor: "n/a",
       localUsername: null,
+      policyWriteInProgress: false,
     };
 
     this.policyEditorRef = React.createRef();
@@ -31,6 +33,7 @@ class SnapshotCreateInternal extends Component {
     this.estimate = this.estimate.bind(this);
     this.snapshotNow = this.snapshotNow.bind(this);
     this.maybeResolveCurrentPath = this.maybeResolveCurrentPath.bind(this);
+    this.setPolicyWriteInProgress = this.setPolicyWriteInProgress.bind(this);
   }
 
   componentDidMount() {
@@ -55,17 +58,19 @@ class SnapshotCreateInternal extends Component {
         axios
           .post("/api/v1/paths/resolve", { path: currentPath })
           .then((result) => {
+            if (this.state.path !== currentPath) {
+              return;
+            }
+
             this.setState({
               lastResolvedPath: currentPath,
               resolvedSource: result.data.source,
             });
-
-            // check again, it's possible that this.state.path has changed
-            // while we were resolving
-            this.maybeResolveCurrentPath(currentPath);
           })
           .catch((error) => {
-            redirect(error);
+            if (this.state.path === currentPath) {
+              redirect(error);
+            }
           });
       } else {
         this.setState({
@@ -127,8 +132,16 @@ class SnapshotCreateInternal extends Component {
     }
   }
 
+  setPolicyWriteInProgress(policyWriteInProgress) {
+    this.setState({ policyWriteInProgress });
+  }
+
   snapshotNow(e) {
     e.preventDefault();
+
+    if (this.state.policyWriteInProgress) {
+      return;
+    }
 
     if (!this.state.resolvedSource.path) {
       alert("Must specify directory to snapshot.");
@@ -141,11 +154,13 @@ class SnapshotCreateInternal extends Component {
     }
 
     try {
+      const policy = pe.getAndValidatePolicy();
+      this.setPolicyWriteInProgress(true);
       axios
         .post("/api/v1/sources", {
           path: this.state.resolvedSource.path,
           createSnapshot: true,
-          policy: pe.getAndValidatePolicy(),
+          policy,
         })
         .then((_result) => {
           this.props.navigate(-1);
@@ -157,7 +172,8 @@ class SnapshotCreateInternal extends Component {
             error,
             isLoading: false,
           });
-        });
+        })
+        .finally(() => this.setPolicyWriteInProgress(false));
     } catch (e) {
       errorAlert(e);
     }
@@ -193,7 +209,7 @@ class SnapshotCreateInternal extends Component {
             <Button
               data-testid="snapshot-now"
               size="sm"
-              disabled={!this.state.resolvedSource?.path}
+              disabled={!this.state.resolvedSource?.path || this.state.policyWriteInProgress}
               title="Snapshot Now"
               variant="primary"
               onClick={this.snapshotNow}
@@ -211,8 +227,11 @@ class SnapshotCreateInternal extends Component {
             <Col xs={12}>
               <Form.Text>{this.state.resolvedSource ? this.state.resolvedSource.path : this.state.path}</Form.Text>
               <PolicyEditor
+                key={sourceQueryStringParams(this.state.resolvedSource)}
                 ref={this.policyEditorRef}
                 embedded
+                disableSave={this.state.policyWriteInProgress || this.state.lastResolvedPath !== this.state.path}
+                onSavingChange={this.setPolicyWriteInProgress}
                 host={this.state.resolvedSource.host}
                 userName={this.state.resolvedSource.userName}
                 path={this.state.resolvedSource.path}

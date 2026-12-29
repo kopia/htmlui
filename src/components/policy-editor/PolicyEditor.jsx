@@ -49,7 +49,7 @@ export class PolicyEditor extends Component {
     super();
     this.state = {
       items: [],
-      isLoading: false,
+      isLoading: true,
       error: null,
     };
 
@@ -65,13 +65,15 @@ export class PolicyEditor extends Component {
   }
 
   componentDidMount() {
-    axios.get("/api/v1/repo/algorithms").then((result) => {
-      this.setState({
-        algorithms: result.data,
+    axios
+      .get("/api/v1/repo/algorithms")
+      .then((result) => {
+        this.setState({ algorithms: result.data });
+        this.fetchPolicy(this.props);
+      })
+      .catch((error) => {
+        this.setState({ error, isLoading: false });
       });
-
-      this.fetchPolicy(this.props);
-    });
   }
 
   componentDidUpdate(prevProps) {
@@ -87,26 +89,25 @@ export class PolicyEditor extends Component {
   }
 
   fetchPolicy(props) {
+    this.setState({ isLoading: true, error: null });
     axios
       .get(this.policyURL(props))
       .then((result) => {
         this.setState({
           isLoading: false,
+          isNew: false,
           policy: result.data,
         });
       })
       .catch((error) => {
-        if (error.response && error.response.data.code !== "NOT_FOUND") {
-          this.setState({
-            error: error,
-            isLoading: false,
-          });
-        } else {
+        if (error.response?.data?.code === "NOT_FOUND") {
           this.setState({
             policy: {},
             isNew: true,
             isLoading: false,
           });
+        } else {
+          this.setState({ error, isLoading: false });
         }
       });
   }
@@ -226,22 +227,34 @@ export class PolicyEditor extends Component {
     return actions;
   }
 
+  canSave() {
+    return this.state.policy && !this.state.isLoading && !this.state.saving && !this.props.disableSave;
+  }
+
   saveChanges(e) {
     e.preventDefault();
 
+    if (!this.canSave()) {
+      return;
+    }
+
     try {
+      const policyDraft = this.state.policy;
       const policy = this.getAndValidatePolicy();
 
-      this.setState({ saving: true });
+      this.setState({ saving: true, savedPolicy: null });
+      this.props.onSavingChange?.(true);
       axios
         .put(this.policyURL(this.props), policy)
         .then((_result) => {
-          this.props.close();
+          this.setState({ saving: false, savedPolicy: policyDraft });
+          this.props.close?.();
         })
         .catch((error) => {
           this.setState({ saving: false });
           errorAlert(error, "Error saving policy");
-        });
+        })
+        .finally(() => this.props.onSavingChange?.(false));
     } catch (e) {
       errorAlert(e);
       return;
@@ -817,16 +830,19 @@ export class PolicyEditor extends Component {
             </Accordion.Item>
           </Accordion>
 
-          {!this.props.embedded && (
-            <Button
-              size="sm"
-              variant="success"
-              onClick={this.saveChanges}
-              data-testid="button-save"
-              disabled={this.state.saving}
-            >
-              Save Policy
-            </Button>
+          <Button
+            size="sm"
+            variant="success"
+            onClick={this.saveChanges}
+            data-testid="button-save"
+            disabled={!this.canSave()}
+          >
+            Save Policy
+          </Button>
+          {this.props.embedded && (
+            <span className="ms-2" role="status">
+              {this.state.savedPolicy && this.state.savedPolicy === this.state.policy && "Policy saved."}
+            </span>
           )}
           {!this.state.isNew && !this.props.embedded && (
             <>
@@ -857,6 +873,8 @@ PolicyEditor.propTypes = {
   path: PropTypes.string,
   close: PropTypes.func,
   embedded: PropTypes.bool,
+  disableSave: PropTypes.bool,
+  onSavingChange: PropTypes.func,
   isNew: PropTypes.bool,
   params: PropTypes.object.isRequired,
   navigate: PropTypes.func.isRequired,
