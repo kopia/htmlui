@@ -7,6 +7,11 @@ import Tab from "react-bootstrap/Tab";
 import Tabs from "react-bootstrap/Tabs";
 import { NotificationEditor } from "../components/notifications/NotificationEditor";
 import { UIPreferencesContext } from "../contexts/UIPreferencesContext";
+import { additionalThemes } from "../additionalThemes";
+import { ThemePicker } from "../components/ThemePicker";
+
+const builtInThemes = ["light", "dark", "pastel", "ocean"].map((id) => ({ id, label: id }));
+const sortedAdditionalThemes = [...additionalThemes.filter((t) => t.dark), ...additionalThemes.filter((t) => !t.dark)];
 
 /**
  * Class that exports preferences
@@ -28,10 +33,19 @@ export function Preferences() {
                 value={theme}
                 onChange={(e) => setTheme(e.target.value)}
               >
-                <option value="light">light</option>
-                <option value="dark">dark</option>
-                <option value="pastel">pastel</option>
-                <option value="ocean">ocean</option>
+                <optgroup label="Kopia">
+                  <option value="light">light</option>
+                  <option value="dark">dark</option>
+                  <option value="pastel">pastel</option>
+                  <option value="ocean">ocean</option>
+                </optgroup>
+                <optgroup label="Additional Themes">
+                  {sortedAdditionalThemes.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.label}
+                    </option>
+                  ))}
+                </optgroup>
               </select>
             </Form.Group>
             <Form.Group as={Col} controlId="appearance">
@@ -61,6 +75,11 @@ export function Preferences() {
                 <option value="false">Base-10 (KB, MB, GB, TB)</option>
               </select>
             </Form.Group>
+          </Row>
+          <Row>
+            <Col>
+              <ThemePicker themes={[...builtInThemes, ...sortedAdditionalThemes]} value={theme} onChange={setTheme} />
+            </Col>
           </Row>
         </Container>
       </Tab>

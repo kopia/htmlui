@@ -477,3 +477,68 @@ div.tab-body {
 .cursor-pointer {
   cursor: pointer;
 }
+
+/* Theme preview tiles in Preferences. The frame uses the active theme, each tile its own. */
+.theme-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+  margin-top: 1rem;
+}
+
+.theme-tile-frame {
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.theme-tile-frame.selected {
+  box-shadow: 0 0 0 3px var(--color-primary);
+}
+
+.theme-tile {
+  display: block;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--color-light);
+  border-radius: 6px;
+  background-color: var(--background-color);
+  color: var(--color-text-body);
+  text-align: left;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.theme-tile:hover {
+  filter: brightness(110%);
+}
+
+.theme-tile-name {
+  display: block;
+  font-weight: bold;
+}
+
+.theme-tile-link {
+  color: var(--color-link);
+  text-decoration: underline;
+}
+
+.theme-tile-chips {
+  display: flex;
+  gap: 3px;
+  margin-top: 4px;
+}
+
+.theme-tile-chips span {
+  width: 20px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.theme-tile-row {
+  display: block;
+  height: 6px;
+  margin-top: 4px;
+  border-radius: 2px;
+  background-color: var(--color-select);
+}
