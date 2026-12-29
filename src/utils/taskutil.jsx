@@ -4,6 +4,7 @@ import axios from "axios";
 import React from "react";
 import Spinner from "react-bootstrap/Spinner";
 import { formatDuration } from "./formatutils";
+import { t } from "../i18n";
 
 export function cancelTask(tid) {
   axios
@@ -20,30 +21,34 @@ export function taskStatusSymbol(task) {
     case "RUNNING":
       return (
         <>
-          <Spinner animation="border" variant="primary" size="sm" /> Running for {dur}
+          <Spinner animation="border" variant="primary" size="sm" />
+          {" " + t("Running for {duration}", { duration: dur })}
           <button className="btn btn-sm btn-link" type="button" onClick={() => cancelTask(task.id)}>
-            <FontAwesomeIcon color="red" size="lg" title="Cancel task" icon={faXmark} />
+            <FontAwesomeIcon color="red" size="lg" title={t("Cancel task")} icon={faXmark} />
           </button>
         </>
       );
     case "SUCCESS":
       return (
         <p title={dur}>
-          <FontAwesomeIcon icon={faCheck} color="green" /> Finished in {dur}
+          <FontAwesomeIcon icon={faCheck} color="green" />
+          {" " + t("Finished in {duration}", { duration: dur })}
         </p>
       );
 
     case "FAILED":
       return (
         <p title={dur}>
-          <FontAwesomeIcon icon={faExclamationCircle} color="red" /> Failed after {dur}
+          <FontAwesomeIcon icon={faExclamationCircle} color="red" />
+          {" " + t("Failed after {duration}", { duration: dur })}
         </p>
       );
 
     case "CANCELED":
       return (
         <p title={dur}>
-          <FontAwesomeIcon icon={faBan} /> Canceled after {dur}
+          <FontAwesomeIcon icon={faBan} />
+          {" " + t("Canceled after {duration}", { duration: dur })}
         </p>
       );
 

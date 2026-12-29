@@ -2,6 +2,7 @@ import React, { Component } from "react";
 import { handleChange, validateRequiredFields } from "../forms";
 import { RequiredDirectory } from "../forms/RequiredDirectory";
 import PropTypes from "prop-types";
+import { t } from "../i18n";
 
 export class SetupRepositoryFilesystem extends Component {
   constructor(props) {
@@ -20,9 +21,9 @@ export class SetupRepositoryFilesystem extends Component {
   render() {
     return (
       <>
-        {RequiredDirectory(this, "Directory Path", "path", {
+        {RequiredDirectory(this, t("Directory Path"), "path", {
           autoFocus: true,
-          placeholder: "enter directory path where you want to store repository files",
+          placeholder: t("enter directory path where you want to store repository files"),
         })}
       </>
     );

@@ -13,6 +13,8 @@ import { handleChange } from "../forms";
 import KopiaTable from "../components/KopiaTable";
 import { redirect } from "../utils/uiutil";
 import { taskStatusSymbol } from "../utils/taskutil";
+import { t } from "../i18n";
+import { ErrorBox } from "../components/ErrorBox";
 
 export class Tasks extends Component {
   constructor() {
@@ -97,10 +99,10 @@ export class Tasks extends Component {
   render() {
     const { items, isLoading, error } = this.state;
     if (error) {
-      return <p>{error.message}</p>;
+      return <ErrorBox error={error} />;
     }
     if (isLoading) {
-      return <p>Loading ...</p>;
+      return <p>{t("Loading ...")}</p>;
     }
 
     const columns = [
@@ -108,7 +110,10 @@ export class Tasks extends Component {
         header: "Start Time",
         width: 160,
         cell: (x) => (
-          <Link to={"/tasks/" + x.row.original.id} title={moment(x.row.original.startTime).toLocaleString()}>
+          <Link
+            to={"/tasks/" + x.row.original.id}
+            title={moment(x.row.original.startTime).format("YYYY-MM-DD HH:mm:ss")}
+          >
             {moment(x.row.original.startTime).fromNow()}
           </Link>
         ),
@@ -121,7 +126,7 @@ export class Tasks extends Component {
       {
         header: "Kind",
         width: "",
-        cell: (x) => <p>{x.row.original.kind}</p>,
+        cell: (x) => <p>{t(x.row.original.kind)}</p>,
       },
       {
         header: "Description",
@@ -140,27 +145,33 @@ export class Tasks extends Component {
               <Col xs="auto">
                 <Dropdown>
                   <Dropdown.Toggle size="sm" variant="primary">
-                    Status: {this.state.showStatus}
+                    {t("Status: {status}", {
+                      status: this.state.showStatus === "All" ? t("All") : t(this.state.showStatus),
+                    })}
                   </Dropdown.Toggle>
                   <Dropdown.Menu>
-                    <Dropdown.Item onClick={() => this.setState({ showStatus: "All" })}>All</Dropdown.Item>
+                    <Dropdown.Item onClick={() => this.setState({ showStatus: "All" })}>{t("All")}</Dropdown.Item>
                     <Dropdown.Divider />
-                    <Dropdown.Item onClick={() => this.setState({ showStatus: "Running" })}>Running</Dropdown.Item>
-                    <Dropdown.Item onClick={() => this.setState({ showStatus: "Failed" })}>Failed</Dropdown.Item>
+                    <Dropdown.Item onClick={() => this.setState({ showStatus: "Running" })}>
+                      {t("Running")}
+                    </Dropdown.Item>
+                    <Dropdown.Item onClick={() => this.setState({ showStatus: "Failed" })}>{t("Failed")}</Dropdown.Item>
                   </Dropdown.Menu>
                 </Dropdown>
               </Col>
               <Col xs="auto">
                 <Dropdown>
                   <Dropdown.Toggle size="sm" variant="primary">
-                    Kind: {this.state.showKind}
+                    {t("Kind: {kind}", {
+                      kind: this.state.showKind === "All" ? t("All") : t(this.state.showKind),
+                    })}
                   </Dropdown.Toggle>
                   <Dropdown.Menu>
-                    <Dropdown.Item onClick={() => this.setState({ showKind: "All" })}>All</Dropdown.Item>
+                    <Dropdown.Item onClick={() => this.setState({ showKind: "All" })}>{t("All")}</Dropdown.Item>
                     <Dropdown.Divider />
                     {this.state.uniqueKinds.map((k) => (
                       <Dropdown.Item key={k} onClick={() => this.setState({ showKind: k })}>
-                        {k}
+                        {t(k)}
                       </Dropdown.Item>
                     ))}
                   </Dropdown.Menu>
@@ -171,7 +182,7 @@ export class Tasks extends Component {
                   size="sm"
                   type="text"
                   name="searchDescription"
-                  placeholder="case-sensitive search description"
+                  placeholder={t("case-sensitive search description")}
                   value={this.state.searchDescription}
                   onChange={this.handleChange}
                   autoFocus={true}
@@ -183,8 +194,8 @@ export class Tasks extends Component {
             <Col>
               {!items.length ? (
                 <Alert variant="info">
-                  <FontAwesomeIcon size="sm" icon={faInfoCircle} /> A list of tasks will appear here when you create
-                  snapshots, restore, run maintenance, etc.
+                  <FontAwesomeIcon size="sm" icon={faInfoCircle} />{" "}
+                  {t("A list of tasks will appear here when you create snapshots, restore, run maintenance, etc.")}
                 </Alert>
               ) : (
                 <KopiaTable data={filteredItems} columns={columns} />

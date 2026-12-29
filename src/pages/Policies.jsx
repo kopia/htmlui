@@ -16,6 +16,9 @@ import { CLIEquivalent } from "../components/CLIEquivalent";
 import { compare, formatOwnerName } from "../utils/formatutils";
 import { redirect } from "../utils/uiutil";
 import { checkPolicyPath, policyEditorURL } from "../utils/policyutil";
+import { t } from "../i18n";
+import { ErrorBox } from "../components/ErrorBox";
+import { showError } from "../i18n/errorui";
 import PropTypes from "prop-types";
 
 const applicablePolicies = "Applicable Policies";
@@ -115,9 +118,12 @@ export class PoliciesInternal extends Component {
     const error = checkPolicyPath(this.state.policyPath, this.state.localHost, this.state.localUsername);
 
     if (error) {
-      alert(
+      // Keep the original English guidance in the alert; Chinese shows the same
+      // raw text in the error card details.
+      showError(
         error +
           "\nMust be either an absolute path, `user@host:/absolute/path`, `user@host` or `@host`. Use backslashes on Windows.",
+        { title: "Invalid policy path" },
       );
       return;
     }
@@ -190,10 +196,10 @@ export class PoliciesInternal extends Component {
   render() {
     let { policies, sources, isLoading, error } = this.state;
     if (error) {
-      return <p>{error.message}</p>;
+      return <ErrorBox error={error} />;
     }
     if (isLoading) {
-      return <p>Loading ...</p>;
+      return <p>{t("Loading ...")}</p>;
     }
 
     let uniqueOwners = sources.reduce((a, d) => {
@@ -282,7 +288,7 @@ export class PoliciesInternal extends Component {
             variant="primary"
             size="sm"
           >
-            Edit
+            {t("Edit")}
           </Button>
         ),
       },
@@ -337,7 +343,7 @@ export class PoliciesInternal extends Component {
                         type="submit"
                         onClick={this.editPolicyForPath}
                       >
-                        Set Policy
+                        {t("Set Policy")}
                       </Button>
                     </Col>
                   </>
@@ -351,15 +357,16 @@ export class PoliciesInternal extends Component {
 
         {policies.length > 0 ? (
           <div>
-            <p>Found {policies.length} policies matching criteria.</p>
+            <p>{t("Found {count} policies matching criteria.", { count: policies.length })}</p>
             <KopiaTable data={policies} columns={columns} />
           </div>
         ) : this.state.selectedOwner === localPolicies && this.state.policyPath ? (
           <p>
-            No policy found for directory <code>{this.state.policyPath}</code>. Click <b>Set Policy</b> to define it.
+            {t("No policy found for directory")} <code>{this.state.policyPath}</code>
+            {t(". Click Set Policy to define it.")}
           </p>
         ) : (
-          <p>No policies found.</p>
+          <p>{t("No policies found.")}</p>
         )}
         <CLIEquivalent command="policy list" />
       </>

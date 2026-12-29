@@ -10,6 +10,8 @@ import { sizeDisplayName } from "../utils/formatutils";
 import { redirect } from "../utils/uiutil";
 import { cancelTask } from "../utils/taskutil";
 import { UIPreferencesContext } from "../contexts/UIPreferencesContext";
+import { t } from "../i18n";
+import { ErrorBox } from "./ErrorBox";
 import { useNavigate, useLocation, useParams } from "react-router";
 
 export class SnapshotEstimationInternal extends Component {
@@ -81,58 +83,58 @@ export class SnapshotEstimationInternal extends Component {
     }
 
     if (task.status === "SUCCESS") {
-      return "Total";
+      return t("Total");
     }
 
     if (task.status === "CANCELED") {
-      return "(Canceled)";
+      return t("(Canceled)");
     }
 
-    return task.status;
+    return t(task.status);
   }
 
   render() {
     const { task, isLoading, error } = this.state;
     const { bytesStringBase2 } = this.context;
     if (error) {
-      return <p>{error.message}</p>;
+      return <ErrorBox error={error} />;
     }
 
     if (isLoading) {
-      return <p>Loading ...</p>;
+      return <p>{t("Loading ...")}</p>;
     }
 
     return (
       <>
         {task.counters && (
           <Form.Text className="estimateResults">
-            {this.taskStatusDescription(task)} Bytes:{" "}
+            {this.taskStatusDescription(task)} {t("Bytes:")}{" "}
             <b>{sizeDisplayName(task.counters["Bytes"]?.value, bytesStringBase2)}</b> (
-            <b>{sizeDisplayName(task.counters["Excluded Bytes"]?.value, bytesStringBase2)}</b> excluded) Files:{" "}
-            <b>{task.counters["Files"]?.value}</b> (<b>{task.counters["Excluded Files"]?.value}</b> excluded)
-            Directories: <b>{task.counters["Directories"]?.value}</b> (
-            <b>{task.counters["Excluded Directories"]?.value}</b> excluded) Errors:{" "}
-            <b>{task.counters["Errors"]?.value}</b> (<b>{task.counters["Ignored Errors"]?.value}</b> ignored)
+            <b>{sizeDisplayName(task.counters["Excluded Bytes"]?.value, bytesStringBase2)}</b> {t("excluded")}){" "}
+            {t("Files:")} <b>{task.counters["Files"]?.value}</b> (<b>{task.counters["Excluded Files"]?.value}</b>{" "}
+            {t("excluded")}) {t("Directories:")} <b>{task.counters["Directories"]?.value}</b> (
+            <b>{task.counters["Excluded Directories"]?.value}</b> {t("excluded")}) {t("Errors:")}{" "}
+            <b>{task.counters["Errors"]?.value}</b> (<b>{task.counters["Ignored Errors"]?.value}</b> {t("ignored")})
           </Form.Text>
         )}
         {task.status === "RUNNING" && (
           <>
             &nbsp;
             <Button size="sm" variant="light" onClick={() => cancelTask(task.id)}>
-              <FontAwesomeIcon icon={faStopCircle} color="red" /> Cancel{" "}
+              <FontAwesomeIcon icon={faStopCircle} color="red" /> {t("Cancel")}{" "}
             </Button>
           </>
         )}
         {this.state.showLog ? (
           <>
             <Button size="sm" variant="light" onClick={() => this.setState({ showLog: false })}>
-              <FontAwesomeIcon icon={faChevronCircleUp} /> Hide Log
+              <FontAwesomeIcon icon={faChevronCircleUp} /> {t("Hide Log")}
             </Button>
             <Logs taskID={this.taskID(this.props)} />
           </>
         ) : (
           <Button size="sm" variant="light" onClick={() => this.setState({ showLog: true })}>
-            <FontAwesomeIcon icon={faChevronCircleDown} /> Show Log
+            <FontAwesomeIcon icon={faChevronCircleDown} /> {t("Show Log")}
           </Button>
         )}
       </>

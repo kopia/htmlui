@@ -6,6 +6,7 @@ import { OptionalNumberField } from "../forms/OptionalNumberField";
 import { RequiredBoolean } from "../forms/RequiredBoolean";
 import { RequiredField } from "../forms/RequiredField";
 import PropTypes from "prop-types";
+import { t } from "../i18n";
 
 function hasExactlyOneOf(component, names) {
   let count = 0;
@@ -59,45 +60,45 @@ export class SetupRepositorySFTP extends Component {
     return (
       <>
         <Row>
-          {RequiredField(this, "Host", "host", {
+          {RequiredField(this, t("Host"), "host", {
             autoFocus: true,
-            placeholder: "ssh host name (e.g., example.com)",
+            placeholder: t("ssh host name (e.g., example.com)"),
           })}
-          {RequiredField(this, "User", "username", {
-            placeholder: "user name",
+          {RequiredField(this, t("User"), "username", {
+            placeholder: t("user name"),
           })}
-          {OptionalNumberField(this, "Port", "port", {
-            placeholder: "port number (e.g., 22)",
+          {OptionalNumberField(this, t("Port"), "port", {
+            placeholder: t("port number (e.g., 22)"),
           })}
         </Row>
         <Row>
-          {RequiredField(this, "Path", "path", {
-            placeholder: "enter remote path to repository, e.g., '/mnt/data/repository'",
+          {RequiredField(this, t("Path"), "path", {
+            placeholder: t("enter remote path to repository, e.g., '/mnt/data/repository'"),
           })}
         </Row>
         {!this.state.externalSSH && (
           <>
             <Row>
-              {OptionalField(this, "Password", "password", {
+              {OptionalField(this, t("Password"), "password", {
                 type: "password",
-                placeholder: "password",
+                placeholder: t("enter password"),
               })}
             </Row>
             <Row>
-              {OptionalField(this, "Path to key file", "keyfile", {
-                placeholder: "enter path to the key file",
+              {OptionalField(this, t("Path to key file"), "keyfile", {
+                placeholder: t("enter path to the key file"),
               })}
-              {OptionalField(this, "Path to known_hosts File", "knownHostsFile", {
-                placeholder: "enter path to the known_hosts file",
+              {OptionalField(this, t("Path to known_hosts File"), "knownHostsFile", {
+                placeholder: t("enter path to the known_hosts file"),
               })}
             </Row>
             <Row>
               {OptionalField(
                 this,
-                "Key Data",
+                t("Key Data"),
                 "keyData",
                 {
-                  placeholder: "paste contents of the key file",
+                  placeholder: t("paste contents of the key file"),
                   as: "textarea",
                   rows: 5,
                   isInvalid:
@@ -106,16 +107,18 @@ export class SetupRepositorySFTP extends Component {
                     !hasExactlyOneOf(this, ["password", "keyfile", "keyData"]),
                 },
                 null,
-                <>
-                  One of <b>Password</b>, <b>Key File</b> or <b>Key Data</b> is required.
-                </>,
+                t("One of {a}, {b} or {c} is required.", {
+                  a: t("Password"),
+                  b: t("Key File"),
+                  c: t("Key Data"),
+                }),
               )}
               {OptionalField(
                 this,
-                "Known Hosts Data",
+                t("Known Hosts Data"),
                 "knownHostsData",
                 {
-                  placeholder: "paste contents of the known_hosts file",
+                  placeholder: t("paste contents of the known_hosts file"),
                   as: "textarea",
                   rows: 5,
                   isInvalid:
@@ -124,9 +127,10 @@ export class SetupRepositorySFTP extends Component {
                     !hasExactlyOneOf(this, ["knownHostsFile", "knownHostsData"]),
                 },
                 null,
-                <>
-                  Either <b>Known Hosts File</b> or <b>Known Hosts Data</b> is required, but not both.
-                </>,
+                t("Either {a} or {b} is required, but not both.", {
+                  a: t("Known Hosts File"),
+                  b: t("Known Hosts Data"),
+                }),
               )}
             </Row>
             <hr />
@@ -134,18 +138,20 @@ export class SetupRepositorySFTP extends Component {
         )}
         {RequiredBoolean(
           this,
-          "Launch external password-less SSH command",
+          t("Launch external password-less SSH command"),
           "externalSSH",
-          "By default Kopia connects to the server using internal SSH client which supports limited options. Alternatively it may launch external password-less SSH command, which supports additional options, but is generally less efficient than the built-in client.",
+          t(
+            "By default Kopia connects to the server using internal SSH client which supports limited options. Alternatively it may launch external password-less SSH command, which supports additional options, but is generally less efficient than the built-in client.",
+          ),
         )}
         {this.state.externalSSH && (
           <>
             <Row>
-              {OptionalField(this, "SSH Command", "sshCommand", {
-                placeholder: "provide enter passwordless SSH command to execute (typically 'ssh')",
+              {OptionalField(this, t("SSH Command"), "sshCommand", {
+                placeholder: t("provide enter passwordless SSH command to execute (typically 'ssh')"),
               })}
-              {OptionalField(this, "SSH Arguments", "sshArguments", {
-                placeholder: "enter SSH command arguments ('user@host -s sftp' will be appended automatically)",
+              {OptionalField(this, t("SSH Arguments"), "sshArguments", {
+                placeholder: t("enter SSH command arguments ('user@host -s sftp' will be appended automatically)"),
               })}
             </Row>
           </>

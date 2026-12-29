@@ -4,6 +4,7 @@ import { handleChange, validateRequiredFields } from "../forms";
 import { OptionalField } from "../forms/OptionalField";
 import { RequiredField } from "../forms/RequiredField";
 import PropTypes from "prop-types";
+import { t } from "../i18n";
 
 export class SetupRepositoryGCS extends Component {
   constructor(props) {
@@ -23,23 +24,23 @@ export class SetupRepositoryGCS extends Component {
     return (
       <>
         <Row>
-          {RequiredField(this, "GCS Bucket", "bucket", {
+          {RequiredField(this, t("GCS Bucket"), "bucket", {
             autoFocus: true,
-            placeholder: "enter bucket name",
+            placeholder: t("enter bucket name"),
           })}
-          {OptionalField(this, "Object Name Prefix", "prefix", {
-            placeholder: "enter object name prefix or leave empty",
+          {OptionalField(this, t("Object Name Prefix"), "prefix", {
+            placeholder: t("enter object name prefix or leave empty"),
             type: "password",
           })}
         </Row>
         <Row>
-          {OptionalField(this, "Credentials File", "credentialsFile", {
-            placeholder: "enter name of credentials JSON file",
+          {OptionalField(this, t("Credentials File"), "credentialsFile", {
+            placeholder: t("enter name of credentials JSON file"),
           })}
         </Row>
         <Row>
-          {OptionalField(this, "Credentials JSON", "credentials", {
-            placeholder: "paste JSON credentials here",
+          {OptionalField(this, t("Credentials JSON"), "credentials", {
+            placeholder: t("paste JSON credentials here"),
             as: "textarea",
             rows: 5,
           })}

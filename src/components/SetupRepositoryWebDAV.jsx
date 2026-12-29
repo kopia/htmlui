@@ -4,6 +4,7 @@ import { handleChange, validateRequiredFields } from "../forms";
 import { OptionalField } from "../forms/OptionalField";
 import { RequiredField } from "../forms/RequiredField";
 import PropTypes from "prop-types";
+import { t } from "../i18n";
 
 export class SetupRepositoryWebDAV extends Component {
   constructor(props) {
@@ -23,17 +24,17 @@ export class SetupRepositoryWebDAV extends Component {
     return (
       <>
         <Row>
-          {RequiredField(this, "WebDAV Server URL", "url", {
+          {RequiredField(this, t("WebDAV Server URL"), "url", {
             autoFocus: true,
             placeholder: "http[s]://server:port/path",
           })}
         </Row>
         <Row>
-          {OptionalField(this, "Username", "username", {
-            placeholder: "enter username",
+          {OptionalField(this, t("Username"), "username", {
+            placeholder: t("enter username"),
           })}
-          {OptionalField(this, "Password", "password", {
-            placeholder: "enter password",
+          {OptionalField(this, t("Password"), "password", {
+            placeholder: t("enter password"),
             type: "password",
           })}
         </Row>

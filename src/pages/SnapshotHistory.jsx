@@ -18,6 +18,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Modal from "react-bootstrap/Modal";
 import { faFileAlt } from "@fortawesome/free-regular-svg-icons";
 import { UIPreferencesContext } from "../contexts/UIPreferencesContext";
+import { t } from "../i18n";
+import { ErrorBox } from "../components/ErrorBox";
 import PropTypes from "prop-types";
 
 function pillVariant(tag) {
@@ -262,7 +264,9 @@ class SnapshotHistoryInternal extends Component {
             originalSnapshotDescription: x.description,
           });
         }}
-        title={x.description + " - Click to update snapshot description."}
+        title={t("{description} — click to edit the snapshot description", {
+          description: x.description || t("(no description)"),
+        })}
         className={x.description ? "snapshot-description-set" : "snapshot-description"}
       >
         <b>
@@ -346,7 +350,7 @@ class SnapshotHistoryInternal extends Component {
     let { snapshots, unfilteredCount, uniqueCount, isLoading, error } = this.state;
     const { bytesStringBase2 } = this.context;
     if (error) {
-      return <p>{error.message}</p>;
+      return <ErrorBox error={error} />;
     }
 
     if (isLoading && !snapshots) {
@@ -417,7 +421,7 @@ class SnapshotHistoryInternal extends Component {
           <span>
             {x.cell.getValue().map((l) => (
               <React.Fragment key={l}>
-                <Badge bg={"retention-badge-" + pillVariant(l)}>{l}</Badge>{" "}
+                <Badge bg={"retention-badge-" + pillVariant(l)}>{t(l)}</Badge>{" "}
               </React.Fragment>
             ))}
             {(x.row.original.pins || []).map((l) => (
@@ -460,11 +464,11 @@ class SnapshotHistoryInternal extends Component {
             {snapshots.length > 0 &&
               (selectedElements.length < snapshots.length ? (
                 <Button size="sm" variant="primary" onClick={this.selectAll}>
-                  Select All
+                  {t("Select All")}
                 </Button>
               ) : (
                 <Button size="sm" variant="primary" onClick={this.deselectAll}>
-                  Deselect All
+                  {t("Deselect All")}
                 </Button>
               ))}
             &nbsp;
@@ -472,7 +476,7 @@ class SnapshotHistoryInternal extends Component {
               <>
                 &nbsp;
                 <Button size="sm" variant="danger" onClick={this.showDeleteConfirm}>
-                  Delete Selected ({selectedElements.length})
+                  {t("Delete Selected ({count})", { count: selectedElements.length })}
                 </Button>
               </>
             )}
@@ -480,7 +484,7 @@ class SnapshotHistoryInternal extends Component {
               <>
                 &nbsp;
                 <Button size="sm" variant="danger" onClick={this.deleteSnapshotSource}>
-                  Delete Snapshot Source
+                  {t("Delete Snapshot Source")}
                 </Button>
               </>
             )}
@@ -505,11 +509,13 @@ class SnapshotHistoryInternal extends Component {
         <Row>
           <Col>
             <div className="vpadded">
-              Displaying{" "}
               {snapshots.length !== unfilteredCount
-                ? snapshots.length + " out of " + unfilteredCount
-                : snapshots.length}{" "}
-              snapshots of&nbsp;
+                ? t("Displaying {count} out of {total} snapshots of", {
+                    count: snapshots.length,
+                    total: unfilteredCount,
+                  })
+                : t("Displaying {count} snapshots of", { count: snapshots.length })}
+              &nbsp;
               <b>
                 {this.state.userName}@{this.state.host}:{this.state.path}
               </b>
@@ -524,7 +530,7 @@ class SnapshotHistoryInternal extends Component {
                   <Form.Check
                     type="checkbox"
                     checked={this.state.showHidden}
-                    label={"Show " + unfilteredCount + " individual snapshots"}
+                    label={t("Show {count} individual snapshots", { count: unfilteredCount })}
                     onChange={this.toggleShowHidden}
                   />
                 </Form.Group>
@@ -544,23 +550,21 @@ class SnapshotHistoryInternal extends Component {
 
         <Modal show={this.state.showDeleteConfirmationDialog} onHide={this.cancelDelete}>
           <Modal.Header closeButton>
-            <Modal.Title>Confirm Delete</Modal.Title>
+            <Modal.Title>{t("Confirm Delete")}</Modal.Title>
           </Modal.Header>
 
           <Modal.Body>
             <>
               {selectedElements.length > 1 ? (
-                <p>
-                  Do you want to delete the selected <b>{selectedElements.length} snapshots</b>?
-                </p>
+                <p>{t("Do you want to delete the selected {count} snapshots?", { count: selectedElements.length })}</p>
               ) : (
-                <p>Do you want to delete the selected snapshot?</p>
+                <p>{t("Do you want to delete the selected snapshot?")}</p>
               )}
               {selectedElements.length === snapshots.length && (
                 <Row>
                   <Form.Group>
                     <Form.Check
-                      label="Wipe all snapshots and the policy for this source."
+                      label={t("Wipe all snapshots and the policy for this source.")}
                       className="required"
                       checked={this.state.alsoDeleteSource}
                       onChange={() =>
@@ -578,22 +582,22 @@ class SnapshotHistoryInternal extends Component {
 
           <Modal.Footer>
             <Button size="sm" variant="primary" onClick={this.deleteSelectedSnapshots}>
-              Delete
+              {t("Delete")}
             </Button>
             <Button size="sm" variant="warning" onClick={this.cancelDelete}>
-              Cancel
+              {t("Cancel")}
             </Button>
           </Modal.Footer>
         </Modal>
 
         <Modal show={!!this.state.editingDescriptionFor} onHide={this.cancelSnapshotDescription}>
           <Modal.Header closeButton>
-            <Modal.Title>Snapshot Description</Modal.Title>
+            <Modal.Title>{t("Snapshot Description")}</Modal.Title>
           </Modal.Header>
 
           <Modal.Body>
             <Form.Group>
-              <Form.Label>Enter new description</Form.Label>
+              <Form.Label>{t("Enter new description")}</Form.Label>
               <Form.Control
                 as="textarea"
                 size="sm"
@@ -611,11 +615,11 @@ class SnapshotHistoryInternal extends Component {
               disabled={this.state.originalSnapshotDescription === this.state.updatedSnapshotDescription}
               onClick={this.saveSnapshotDescription}
             >
-              Update Description
+              {t("Update Description")}
             </Button>
             {this.state.originalSnapshotDescription && (
               <Button size="sm" variant="secondary" onClick={this.removeSnapshotDescription}>
-                Remove Description
+                {t("Remove Description")}
               </Button>
             )}
             <Button size="sm" variant="warning" onClick={this.cancelSnapshotDescription}>
@@ -626,12 +630,12 @@ class SnapshotHistoryInternal extends Component {
 
         <Modal show={!!this.state.editPinFor} onHide={this.cancelPin}>
           <Modal.Header closeButton>
-            <Modal.Title>Pin Snapshot</Modal.Title>
+            <Modal.Title>{t("Pin Snapshot")}</Modal.Title>
           </Modal.Header>
 
           <Modal.Body>
             <Form.Group>
-              <Form.Label>Name of the pin</Form.Label>
+              <Form.Label>{t("Name of the pin")}</Form.Label>
               <Form.Control
                 size="sm"
                 value={this.state.newPinName}
@@ -648,15 +652,15 @@ class SnapshotHistoryInternal extends Component {
               onClick={this.savePin}
               disabled={this.state.newPinName === this.state.originalPinName || !this.state.newPinName}
             >
-              {this.state.originalPinName ? "Update Pin" : "Add Pin"}
+              {this.state.originalPinName ? t("Update Pin") : t("Add Pin")}
             </Button>
             {this.state.originalPinName && (
               <Button size="sm" variant="secondary" onClick={() => this.removePin(this.state.originalPinName)}>
-                Remove Pin
+                {t("Remove Pin")}
               </Button>
             )}
             <Button size="sm" variant="warning" onClick={this.cancelPin}>
-              Cancel
+              {t("Cancel")}
             </Button>
           </Modal.Footer>
         </Modal>

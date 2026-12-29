@@ -1,5 +1,6 @@
-import React, { ReactNode, useCallback, useEffect, useState } from "react";
+import React, { ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import axios from "axios";
+import { setLocale as setI18nLocale } from "../i18n";
 
 export const PAGE_SIZES = [10, 20, 30, 40, 50, 100];
 export const UIPreferencesContext = React.createContext<UIPreferences>({} as UIPreferences);
@@ -11,12 +12,14 @@ const DEFAULT_PREFERENCES = {
   theme: getDefaultTheme(),
   preferWebDav: false,
   fontSize: "fs-6",
+  locale: "en",
 } as SerializedUIPreferences;
 const PREFERENCES_URL = "/api/v1/ui-preferences";
 
 export type Theme = "light" | "dark" | "pastel" | "ocean";
 export type PageSize = 10 | 20 | 30 | 40 | 50 | 100;
 export type FontSize = "fs-6" | "fs-5" | "fs-4";
+export type Locale = "en" | "zh";
 
 export interface UIPreferences {
   get pageSize(): PageSize;
@@ -24,6 +27,8 @@ export interface UIPreferences {
   get bytesStringBase2(): boolean;
   get defaultSnapshotViewAll(): boolean;
   get fontSize(): FontSize;
+  get locale(): Locale;
+  setLocale: (locale: string) => Promise<void>;
   setTheme: (theme: Theme) => void;
   setPageSize: (pageSize: number) => void;
   setByteStringBase: (bytesStringBase2: string) => void;
@@ -37,6 +42,7 @@ interface SerializedUIPreferences {
   defaultSnapshotViewAll?: boolean;
   theme: Theme;
   fontSize: FontSize;
+  locale?: Locale;
 }
 
 export interface UIPreferenceProviderProps {
@@ -73,6 +79,25 @@ function normalizePageSize(pageSize: number): PageSize {
 
 export function UIPreferenceProvider(props: UIPreferenceProviderProps) {
   const [preferences, setPreferences] = useState(DEFAULT_PREFERENCES);
+  const [preferencesLoaded, setPreferencesLoaded] = useState(false);
+  const preferencesRef = useRef(preferences);
+  preferencesRef.current = preferences;
+
+  const setLocale = useCallback(async (locale: string) => {
+    const next: Locale = locale === "zh" ? "zh" : "en";
+    const updated = { ...preferencesRef.current, locale: next };
+    preferencesRef.current = updated;
+    setPreferences(updated);
+
+    // Persist before switching: the app is remounted when the locale changes
+    // (see src/index.jsx), and the new mount reads this value back.
+    try {
+      await axios.put(PREFERENCES_URL, updated);
+    } catch (err) {
+      console.error(err);
+    }
+    setI18nLocale(next);
+  }, []);
 
   const setTheme = useCallback(
     (theme: Theme) =>
@@ -127,19 +152,24 @@ export function UIPreferenceProvider(props: UIPreferenceProviderProps) {
         setTheme(storedPreferences.theme);
         setFontSize(storedPreferences.fontSize);
         setPreferences(storedPreferences);
+        setI18nLocale(storedPreferences.locale === "zh" ? "zh" : "en");
+        setPreferencesLoaded(true);
       })
-      .catch((err) => console.error(err));
+      .catch((err) => {
+        console.error(err);
+        setPreferencesLoaded(true);
+      });
   }, [setTheme, setFontSize]);
 
   useEffect(() => {
-    if (!preferences) {
+    if (!preferences || !preferencesLoaded) {
       return;
     }
     axios
       .put(PREFERENCES_URL, preferences)
       .then((_result) => {})
       .catch((err) => console.error(err));
-  }, [preferences]);
+  }, [preferences, preferencesLoaded]);
 
   /**
    * Synchronizes the theme as well as the font size with the class.
@@ -159,6 +189,7 @@ export function UIPreferenceProvider(props: UIPreferenceProviderProps) {
 
   const providedValue = {
     ...preferences,
+    setLocale,
     setTheme,
     setPageSize,
     setByteStringBase,

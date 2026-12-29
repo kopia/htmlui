@@ -11,6 +11,9 @@ import { DirectoryItems } from "../components/DirectoryItems";
 import { CLIEquivalent } from "../components/CLIEquivalent";
 import { DirectoryBreadcrumbs } from "../components/DirectoryBreadcrumbs";
 import PropTypes from "prop-types";
+import { t } from "../i18n";
+import { ErrorBox } from "../components/ErrorBox";
+import { showError } from "../i18n/errorui";
 
 class SnapshotDirectoryInternal extends Component {
   constructor() {
@@ -112,7 +115,7 @@ class SnapshotDirectoryInternal extends Component {
 
   browseMounted() {
     if (!window.kopiaUI) {
-      alert("Directory browsing is not supported in a web browser. Use Kopia UI.");
+      showError(t("Directory browsing is not supported in a web browser. Use Kopia UI."));
       return;
     }
 
@@ -134,7 +137,7 @@ class SnapshotDirectoryInternal extends Component {
   render() {
     let { items, isLoading, error } = this.state;
     if (error) {
-      return <p>ERROR: {error.message}</p>;
+      return <ErrorBox error={error} title="ERROR:" />;
     }
     if (isLoading) {
       return <Spinner animation="border" variant="primary" />;
@@ -148,12 +151,12 @@ class SnapshotDirectoryInternal extends Component {
             {this.state.mountInfo.path ? (
               <>
                 <Button size="sm" variant="secondary" onClick={this.unmount}>
-                  Unmount
+                  {t("Unmount")}
                 </Button>
                 {window.kopiaUI && (
                   <>
                     <Button size="sm" variant="secondary" onClick={this.browseMounted}>
-                      Browse
+                      {t("Browse")}
                     </Button>
                   </>
                 )}
@@ -169,18 +172,18 @@ class SnapshotDirectoryInternal extends Component {
             ) : (
               <>
                 <Button size="sm" variant="secondary" onClick={this.mount}>
-                  Mount as Local Filesystem
+                  {t("Mount as Local Filesystem")}
                 </Button>
               </>
             )}
             &nbsp;
             <Button size="sm" variant="primary" href={"/snapshots/dir/" + this.props.params.oid + "/restore"}>
-              Restore Files & Directories
+              {t("Restore Files & Directories")}
             </Button>
             &nbsp;
           </Col>
           <Col xs={12} md={6}>
-            You can mount/restore all the files & directories that you see below or restore files individually.
+            {t("You can mount/restore all the files & directories that you see below or restore files individually.")}
           </Col>
         </Row>
         <Row>

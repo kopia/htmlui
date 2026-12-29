@@ -15,7 +15,9 @@ import { formatDuration, sizeDisplayName } from "../utils/formatutils";
 import { redirect } from "../utils/uiutil";
 import { GoBackButton } from "../components/GoBackButton";
 import { cancelTask } from "../utils/taskutil";
+import { t } from "../i18n";
 import { UIPreferencesContext } from "../contexts/UIPreferencesContext";
+import { ErrorBox } from "../components/ErrorBox";
 import PropTypes from "prop-types";
 
 class TaskInternal extends Component {
@@ -85,31 +87,39 @@ class TaskInternal extends Component {
       case "SUCCESS":
         return (
           <Alert size="sm" variant="success">
-            Task succeeded after {dur}.
+            {t("Task succeeded after {duration}.", { duration: dur })}
           </Alert>
         );
 
       case "FAILED":
         return (
           <Alert variant="danger">
-            <b>Error:</b> {task.errorMessage}.
+            <ErrorBox error={task.errorMessage} title="Error:" />
           </Alert>
         );
 
       case "CANCELED":
-        return <Alert variant="warning">Task canceled.</Alert>;
+        return <Alert variant="warning">{t("Task canceled.")}</Alert>;
 
       case "CANCELING":
         return (
           <Alert variant="primary">
-            <Spinner animation="border" variant="warning" size="sm" /> Canceling {dur}: {task.progressInfo}.
+            <Spinner animation="border" variant="warning" size="sm" />{" "}
+            {t("Canceling {duration}: {progress}.", {
+              duration: dur,
+              progress: task.progressInfo || t("finishing up"),
+            })}
           </Alert>
         );
 
       default:
         return (
           <Alert variant="primary">
-            <Spinner animation="border" variant="primary" size="sm" /> Running for {dur}: {task.progressInfo}.
+            <Spinner animation="border" variant="primary" size="sm" />{" "}
+            {t("Running for {duration}: {progress}.", {
+              duration: dur,
+              progress: task.progressInfo || t("starting up"),
+            })}
           </Alert>
         );
     }
@@ -136,7 +146,7 @@ class TaskInternal extends Component {
 
     return (
       <tr key={label}>
-        <td>{label}</td>
+        <td>{t(label)}</td>
         <td>{formatted}</td>
       </tr>
     );
@@ -184,11 +194,11 @@ class TaskInternal extends Component {
     const { task, isLoading, error } = this.state;
     const { bytesStringBase2 } = this.context;
     if (error) {
-      return <p>{error.message}</p>;
+      return <ErrorBox error={error} />;
     }
 
     if (isLoading) {
-      return <p>Loading ...</p>;
+      return <p>{t("Loading ...")}</p>;
     }
 
     return (
@@ -202,11 +212,11 @@ class TaskInternal extends Component {
                   <>
                     &nbsp;
                     <Button size="sm" variant="danger" onClick={() => cancelTask(task.id)}>
-                      <FontAwesomeIcon icon={faStopCircle} /> Stop{" "}
+                      <FontAwesomeIcon icon={faStopCircle} /> {t("Stop")}{" "}
                     </Button>
                   </>
                 )}
-                &nbsp;{task.kind}: {task.description}
+                &nbsp;{t(task.kind)}: {task.description}
               </h4>
             </Form.Group>
           </Row>
@@ -220,8 +230,8 @@ class TaskInternal extends Component {
               <Table bordered hover size="sm">
                 <thead>
                   <tr>
-                    <th>Counter</th>
-                    <th>Value</th>
+                    <th>{t("Counter")}</th>
+                    <th>{t("Value")}</th>
                   </tr>
                 </thead>
                 <tbody>{this.sortedBadges(task.counters, bytesStringBase2)}</tbody>
@@ -232,13 +242,13 @@ class TaskInternal extends Component {
         <Row>
           <Col xs={6}>
             <Form.Group>
-              <Form.Label>Started</Form.Label>
+              <Form.Label>{t("Started")}</Form.Label>
               <Form.Control type="text" readOnly={true} value={new Date(task.startTime).toLocaleString()} />
             </Form.Group>
           </Col>
           <Col xs={6}>
             <Form.Group>
-              <Form.Label>Finished</Form.Label>
+              <Form.Label>{t("Finished")}</Form.Label>
               <Form.Control type="text" readOnly={true} value={new Date(task.endTime).toLocaleString()} />
             </Form.Group>
           </Col>

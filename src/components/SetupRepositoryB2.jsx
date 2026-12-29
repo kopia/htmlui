@@ -4,6 +4,7 @@ import { handleChange, validateRequiredFields } from "../forms";
 import { RequiredField } from "../forms/RequiredField";
 import { OptionalField } from "../forms/OptionalField";
 import PropTypes from "prop-types";
+import { t } from "../i18n";
 
 export class SetupRepositoryB2 extends Component {
   constructor(props) {
@@ -23,23 +24,23 @@ export class SetupRepositoryB2 extends Component {
     return (
       <>
         <Row>
-          {RequiredField(this, "B2 Bucket", "bucket", {
+          {RequiredField(this, t("B2 Bucket"), "bucket", {
             autoFocus: true,
-            placeholder: "enter bucket name",
+            placeholder: t("enter bucket name"),
           })}
         </Row>
         <Row>
-          {RequiredField(this, "Key ID", "keyId", {
-            placeholder: "enter application or account key ID",
+          {RequiredField(this, t("Key ID"), "keyId", {
+            placeholder: t("enter application or account key ID"),
           })}
-          {RequiredField(this, "Key", "key", {
-            placeholder: "enter secret application or account key",
+          {RequiredField(this, t("Key"), "key", {
+            placeholder: t("enter secret application or account key"),
             type: "password",
           })}
         </Row>
         <Row>
-          {OptionalField(this, "Object Name Prefix", "prefix", {
-            placeholder: "enter object name prefix or leave empty",
+          {OptionalField(this, t("Object Name Prefix"), "prefix", {
+            placeholder: t("enter object name prefix or leave empty"),
           })}
         </Row>
       </>

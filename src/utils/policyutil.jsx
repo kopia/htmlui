@@ -1,3 +1,5 @@
+import { t } from "../i18n";
+
 export function isAbsolutePath(p) {
   // Unix-style path.
   if (p.startsWith("/")) {
@@ -52,18 +54,21 @@ export function checkPolicyPath(path) {
 
 export function PolicyTypeName(s) {
   if (!s.host && !s.userName) {
-    return "Global Policy";
+    return t("Global Policy");
   }
 
   if (!s.userName) {
-    return "Host: " + s.host;
+    return t("Host: {owner}", { owner: s.host });
   }
 
   if (!s.path) {
-    return "User: " + s.userName + "@" + s.host;
+    return t("User: {owner}", { owner: s.userName + "@" + s.host });
   }
 
-  return "Directory: " + s.userName + "@" + s.host + ":" + s.path;
+  return t("Directory: {owner}:{path}", {
+    owner: s.userName + "@" + s.host,
+    path: s.path,
+  });
 }
 
 export function sourceQueryStringParams(src) {

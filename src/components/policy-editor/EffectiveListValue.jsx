@@ -2,6 +2,7 @@ import React from "react";
 import Form from "react-bootstrap/Form";
 import { getDeepStateProperty } from "../../utils/deepstate";
 import { EffectiveValueColumn } from "./EffectiveValueColumn";
+import { displayPolicyValue } from "./EffectiveValue";
 
 export function EffectiveListValue(component, policyField) {
   const dsp = getDeepStateProperty(component, "resolved.definition." + policyField, undefined);
@@ -14,7 +15,7 @@ export function EffectiveListValue(component, policyField) {
           size="sm"
           as="textarea"
           rows="5"
-          value={getDeepStateProperty(component, "resolved.effective." + policyField, undefined)}
+          value={displayPolicyValue(getDeepStateProperty(component, "resolved.effective." + policyField, undefined))}
           readOnly={true}
         />
         <Form.Text data-testid={"definition-" + policyField}>{component.policyDefinitionPoint(dsp)}</Form.Text>

@@ -1,3 +1,5 @@
+import { t } from "../i18n";
+
 // locale to use for number formatting (undefined would use default locale, but we stick to EN for now)
 const locale = "en-US";
 const base10UnitPrefixes = ["", "K", "M", "G", "T"];
@@ -34,9 +36,9 @@ export function intervalDisplayName() {
 
 export function timesOfDayDisplayName(v) {
   if (!v) {
-    return "(none)";
+    return t("(none)");
   }
-  return v.length + " times";
+  return t("{count} times", { count: v.length });
 }
 
 export function parseQuery(queryString) {
@@ -54,8 +56,8 @@ export function rfc3339TimestampForDisplay(n) {
     return "";
   }
 
-  let t = new Date(n);
-  return t.toLocaleString();
+  const date = new Date(n);
+  return date.toLocaleString();
 }
 
 export function objectLink(n) {
@@ -139,16 +141,16 @@ export function formatMagnitudesUsingMultipleUnits(magnitudes, abbreviateUnits =
   // Note: This object is not used in the final "else" block below.
   const units = abbreviateUnits
     ? {
-        days: "d",
-        hours: "h",
-        minutes: "m",
-        seconds: "s",
+        days: t("d"),
+        hours: t("h"),
+        minutes: t("m"),
+        seconds: t("s"),
       }
     : {
-        days: magnitudes.days === 1 ? " day" : " days",
-        hours: magnitudes.hours === 1 ? " hour" : " hours",
-        minutes: magnitudes.minutes === 1 ? " minute" : " minutes",
-        seconds: magnitudes.seconds === 1 ? " second" : " seconds",
+        days: " " + t(magnitudes.days === 1 ? "day" : "days"),
+        hours: " " + t(magnitudes.hours === 1 ? "hour" : "hours"),
+        minutes: " " + t(magnitudes.minutes === 1 ? "minute" : "minutes"),
+        seconds: " " + t(magnitudes.seconds === 1 ? "second" : "seconds"),
       };
 
   // Format the duration, depending upon the magnitudes of its parts.
@@ -181,7 +183,7 @@ export function formatMagnitudesUsingMultipleUnits(magnitudes, abbreviateUnits =
         minimumFractionDigits: fractionDigits,
         maximumFractionDigits: fractionDigits,
         roundingMode: "trunc",
-      })}${fractionDigits ? (abbreviateUnits ? "s" : " seconds") : units.seconds}`,
+      })}${fractionDigits ? (abbreviateUnits ? t("s") : " " + t("seconds")) : units.seconds}`,
     );
   }
 
@@ -208,7 +210,7 @@ export function formatMilliseconds(ms, useMultipleUnits = false) {
     (ms / 1000.0).toLocaleString(locale, {
       minimumFractionDigits: 1,
       maximumFractionDigits: 1,
-    }) + "s"
+    }) + t("s")
   );
 }
 
