@@ -148,3 +148,26 @@ it("e2e", async () => {
   await waitFor(() => expect(serverMock.history.put.length).toEqual(1));
   await waitFor(() => expect(closeCalled).toEqual(1));
 });
+
+it.each([
+  [{}, true],
+  [{ ignoreCacheDirs: false }, false],
+  [{ ignoreCacheDirs: true }, true],
+])("shows the effective cache directory setting for %j", async (files, expected) => {
+  const query = "?userName=some-user&host=some-host&path=some-path";
+  serverMock.onGet("/api/v1/policy" + query).reply(200, {});
+  serverMock.onPost("/api/v1/policy/resolve" + query).reply(200, {
+    effective: { files, retention: { keepLatest: 33 } },
+    definition: {},
+    upcomingSnapshotTimes: [],
+  });
+
+  const { getByTestId } = render(
+    <MemoryRouter>
+      <PolicyEditor host="some-host" userName="some-user" path="some-path" />
+    </MemoryRouter>,
+  );
+
+  await waitFor(() => expect(getByTestId("effective-retention.keepLatest").value).toBe("33"));
+  expect(getByTestId("effective-files.ignoreCacheDirs").checked).toBe(expected);
+});
