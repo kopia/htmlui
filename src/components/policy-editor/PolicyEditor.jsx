@@ -441,7 +441,7 @@ export class PolicyEditor extends Component {
                   <ValueColumn>
                     {OptionalBoolean(this, null, "policy.files.ignoreCacheDirs", "inherit from parent")}
                   </ValueColumn>
-                  {EffectiveBooleanValue(this, "files.ignoreCacheDirs")}
+                  {EffectiveBooleanValue(this, "files.ignoreCacheDirs", true)}
                 </Row>
                 <Row>
                   <LabelColumn
